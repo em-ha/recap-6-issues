@@ -14,6 +14,8 @@
 - `npm run serve`: preview the build
 - `npm run check`: type-check
 - `npm run lint`: lint with ESLint
+- `npm run format`: format with Prettier
+- `npm run format:check`: check the formatting
 - `npm run test:run`: all tests once
 - `npm run coverage`: tests with a coverage report in `coverage/lcov.info`
 - `npx vitest run src/path/to/File.test.tsx`: one test file
