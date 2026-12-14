@@ -13,7 +13,8 @@
 - `npm run build`: production build
 - `npm run serve`: preview the build
 - `npm run check`: type-check
-- `npx vitest run`: all tests once
+- `npm run test:run`: all tests once
+- `npm run coverage`: tests with a coverage report in `coverage/lcov.info`
 - `npx vitest run src/path/to/File.test.tsx`: one test file
 - `npx vitest run -t "test name"`: tests by name
 
