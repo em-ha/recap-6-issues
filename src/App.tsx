@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Route, Routes } from "react-router";
 import useSWR from "swr";
 
+import ArtPieceDetails from "./components/ArtPieceDetails";
 import ArtPieces from "./components/ArtPieces";
 import Navigation from "./components/Navigation";
 import Spotlight from "./components/Spotlight";
@@ -39,6 +40,12 @@ export default function App() {
           path="/art-pieces"
           element={renderWithPieces((p) => (
             <ArtPieces pieces={p} />
+          ))}
+        />
+        <Route
+          path="/art-pieces/:slug"
+          element={renderWithPieces((p) => (
+            <ArtPieceDetails pieces={p} />
           ))}
         />
         <Route path="*" element={<p>Page not found</p>} />
