@@ -275,3 +275,145 @@ test("shows Art piece not found for an unknown slug", async () => {
   expect(await screen.findByText("Art piece not found")).toBeInTheDocument();
   expect(screen.getByRole("navigation")).toBeInTheDocument();
 });
+
+test("shows a favorite button on each gallery entry", async () => {
+  renderApp("/art-pieces");
+
+  for (const piece of artPieces) {
+    expect(
+      await screen.findByRole("button", {
+        name: `Add ${piece.name} to favorites`,
+      })
+    ).toBeInTheDocument();
+  }
+});
+
+test("shows a favorite button on the details page", async () => {
+  renderApp("/art-pieces/second-piece");
+
+  expect(
+    await screen.findByRole("button", {
+      name: "Add Second Piece to favorites",
+    })
+  ).toBeInTheDocument();
+});
+
+test("shows a favorite button on the spotlight", async () => {
+  vi.spyOn(Math, "random").mockReturnValue(0.5);
+
+  renderApp("/");
+
+  expect(
+    await screen.findByRole("button", {
+      name: `Add ${artPieces[1].name} to favorites`,
+    })
+  ).toBeInTheDocument();
+});
+
+test("marks a piece as favorite after clicking its button", async () => {
+  renderApp("/art-pieces");
+
+  await userEvent.click(
+    await screen.findByRole("button", { name: "Add First Piece to favorites" })
+  );
+
+  expect(
+    screen.getByRole("button", { name: "Remove First Piece from favorites" })
+  ).toHaveAttribute("aria-pressed", "true");
+});
+
+test("removes the favorite after clicking the button again", async () => {
+  renderApp("/art-pieces");
+
+  await userEvent.click(
+    await screen.findByRole("button", { name: "Add First Piece to favorites" })
+  );
+  await userEvent.click(
+    screen.getByRole("button", { name: "Remove First Piece from favorites" })
+  );
+
+  expect(
+    screen.getByRole("button", { name: "Add First Piece to favorites" })
+  ).toHaveAttribute("aria-pressed", "false");
+});
+
+test("highlights favorite pieces in the gallery", async () => {
+  renderApp("/art-pieces");
+
+  const figure = (
+    await screen.findByRole("img", { name: "First Piece" })
+  ).closest("figure");
+  expect(figure).not.toHaveClass("favorite");
+
+  await userEvent.click(
+    screen.getByRole("button", { name: "Add First Piece to favorites" })
+  );
+
+  expect(figure).toHaveClass("favorite");
+});
+
+test("highlights a favorite piece on the details page", async () => {
+  renderApp("/art-pieces/second-piece");
+
+  await userEvent.click(
+    await screen.findByRole("button", { name: "Add Second Piece to favorites" })
+  );
+
+  expect(screen.getByRole("article")).toHaveClass("favorite");
+});
+
+test("highlights a favorite piece on the spotlight", async () => {
+  vi.spyOn(Math, "random").mockReturnValue(0.5);
+  renderApp("/");
+
+  await userEvent.click(
+    await screen.findByRole("button", { name: "Add Second Piece to favorites" })
+  );
+
+  expect(
+    screen.getByRole("img", { name: "Second Piece" }).closest("section")
+  ).toHaveClass("favorite");
+});
+
+test("only changes the clicked piece", async () => {
+  renderApp("/art-pieces");
+
+  await userEvent.click(
+    await screen.findByRole("button", { name: "Add First Piece to favorites" })
+  );
+
+  expect(
+    screen.getByRole("button", { name: "Add Second Piece to favorites" })
+  ).toHaveAttribute("aria-pressed", "false");
+  expect(
+    screen.getByRole("img", { name: "Second Piece" }).closest("figure")
+  ).not.toHaveClass("favorite");
+});
+
+test("clicking the favorite button does not open the details page", async () => {
+  renderApp("/art-pieces");
+
+  await userEvent.click(
+    await screen.findByRole("button", { name: "Add First Piece to favorites" })
+  );
+
+  expect(screen.getByRole("list")).toBeInTheDocument();
+});
+
+test("keeps the favorite when navigating between pages", async () => {
+  renderApp("/art-pieces");
+
+  await userEvent.click(
+    await screen.findByRole("button", { name: "Add First Piece to favorites" })
+  );
+  await userEvent.click(
+    screen.getByRole("link", { name: new RegExp(artPieces[0].name) })
+  );
+
+  expect(
+    await screen.findByRole("button", {
+      name: "Remove First Piece from favorites",
+    })
+  ).toHaveAttribute("aria-pressed", "true");
+  expect(screen.getByRole("article")).toHaveClass("favorite");
+});

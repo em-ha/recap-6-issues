@@ -19,7 +19,13 @@ function renderDetails() {
       <Routes>
         <Route
           path="/art-pieces/:slug"
-          element={<ArtPieceDetails pieces={[piece]} />}
+          element={
+            <ArtPieceDetails
+              pieces={[piece]}
+              isFavorite={() => false}
+              onToggleFavorite={() => {}}
+            />
+          }
         />
       </Routes>
     </MemoryRouter>

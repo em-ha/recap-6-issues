@@ -1,20 +1,34 @@
 import { Link, useParams } from "react-router";
 
 import type { ArtPiece } from "../types";
+import FavoriteButton from "./FavoriteButton";
 
 type ArtPieceDetailsProps = {
   pieces: ArtPiece[];
+  isFavorite: (slug: string) => boolean;
+  onToggleFavorite: (slug: string) => void;
 };
 
-export default function ArtPieceDetails({ pieces }: ArtPieceDetailsProps) {
+export default function ArtPieceDetails({
+  pieces,
+  isFavorite,
+  onToggleFavorite,
+}: ArtPieceDetailsProps) {
   const { slug } = useParams();
   const piece = pieces.find((p) => p.slug === slug);
 
   if (!piece) return <p>Art piece not found</p>;
 
   return (
-    <article className="details">
+    <article
+      className={isFavorite(piece.slug) ? "details favorite" : "details"}
+    >
       <img src={piece.imageSource} alt={piece.name} />
+      <FavoriteButton
+        isFavorite={isFavorite(piece.slug)}
+        onToggle={() => onToggleFavorite(piece.slug)}
+        pieceName={piece.name}
+      />
       <h2>{piece.name}</h2>
       <p>{piece.artist}</p>
       <p>{piece.year}</p>
