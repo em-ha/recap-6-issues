@@ -34,17 +34,22 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
-function renderApp(path: string) {
+function appAt(path: string) {
   // a new cache for each test, so no test sees the data of another one
-  render(
+  return (
     <SWRConfig value={{ provider: () => new Map() }}>
       <MemoryRouter initialEntries={[path]}>
         <App />
       </MemoryRouter>
     </SWRConfig>
   );
+}
+
+function renderApp(path: string) {
+  return render(appAt(path));
 }
 
 test("shows the art piece list on /art-pieces", async () => {
@@ -102,6 +107,78 @@ test("shows an error message when the request fails", async () => {
   );
 
   renderApp("/art-pieces");
+
+  expect(
+    await screen.findByText("Could not load the art pieces.")
+  ).toBeInTheDocument();
+});
+
+test("shows the spotlight on /", async () => {
+  renderApp("/");
+
+  expect(await screen.findByRole("img")).toBeInTheDocument();
+});
+
+test("spotlights the piece chosen by Math.random", async () => {
+  vi.spyOn(Math, "random").mockReturnValue(0.5);
+
+  renderApp("/");
+
+  expect(await screen.findByRole("img")).toHaveAttribute(
+    "src",
+    artPieces[1].imageSource
+  );
+});
+
+test("shows the image of the spotlighted piece", async () => {
+  vi.spyOn(Math, "random").mockReturnValue(0.5);
+
+  renderApp("/");
+
+  expect(
+    await screen.findByRole("img", { name: artPieces[1].name })
+  ).toHaveAttribute("src", artPieces[1].imageSource);
+});
+
+test("shows the artist of the spotlighted piece", async () => {
+  vi.spyOn(Math, "random").mockReturnValue(0.5);
+
+  renderApp("/");
+
+  expect(await screen.findByText(artPieces[1].artist)).toBeInTheDocument();
+});
+
+test("keeps the same spotlight piece when re-rendered", async () => {
+  const random = vi.spyOn(Math, "random").mockReturnValue(0.5);
+
+  const { rerender } = renderApp("/");
+  await screen.findByRole("img");
+  const callsAfterFirstRender = random.mock.calls.length;
+  random.mockReturnValue(0.9);
+
+  rerender(appAt("/"));
+
+  expect(screen.getByRole("img")).toHaveAttribute(
+    "src",
+    artPieces[1].imageSource
+  );
+  expect(random.mock.calls.length).toBe(callsAfterFirstRender);
+});
+
+test("shows a loading message on / while fetching", () => {
+  vi.mocked(fetch).mockReturnValue(new Promise(() => {}));
+
+  renderApp("/");
+
+  expect(screen.getByText("Loading art pieces…")).toBeInTheDocument();
+});
+
+test("shows an error message on / when the request fails", async () => {
+  vi.mocked(fetch).mockResolvedValue(
+    Response.json({ message: "Server error" }, { status: 500 })
+  );
+
+  renderApp("/");
 
   expect(
     await screen.findByText("Could not load the art pieces.")
