@@ -6,6 +6,8 @@ const pieces: ArtPiece[] = ["a", "b", "c", "d"].map((slug) => ({
   name: `Piece ${slug}`,
   artist: `Artist ${slug}`,
   imageSource: `https://example.com/${slug}.jpg`,
+  year: "2000",
+  genre: `Genre ${slug}`,
 }));
 
 afterEach(() => {
