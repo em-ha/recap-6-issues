@@ -8,15 +8,15 @@ As an art enthusiast I want to switch between the Spotlight and Gallery views, s
 
 New tests go in `src/components/Navigation.test.tsx` (component alone, in a `MemoryRouter`) and `src/App.test.tsx` (whole app, same helpers `appAt`/`renderApp` as before). In implementation order:
 
-| #   | Criterion / task                                  | Test file and name                                                                                                                       |
-| --- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | A link "Spotlight" is displayed                   | `Navigation.test.tsx`: `shows a link labeled Spotlight` (role link, href `/`)                                                            |
-| 2   | A link "Gallery" is displayed                     | `Navigation.test.tsx`: `shows a link labeled Gallery` (role link, href `/art-pieces`)                                                    |
-| 3   | The link of the current page is highlighted       | `Navigation.test.tsx`: `highlights Spotlight on /`, `highlights Gallery on /art-pieces`, `does not highlight Spotlight on /art-pieces` (class `active`; covers the `end` prop) |
-| 4   | Clicking "Spotlight" shows the Spotlight page     | `App.test.tsx`: `shows the spotlight after clicking Spotlight` (start on `/art-pieces`, click, expect spotlight image; uses `userEvent`)  |
-| 5   | Clicking "Gallery" shows the Gallery page         | `App.test.tsx`: `shows the gallery after clicking Gallery` (start on `/`, click, expect list)                                            |
-| 6   | Unknown URLs show "Page not found"                | `App.test.tsx`: `shows Page not found on an unknown URL`                                                                                 |
-| 7   | Task: Navigation rendered once, on all pages      | `App.test.tsx`: `shows the navigation once on every page` (on `/`, `/art-pieces`, `/nope`: exactly one `navigation` landmark)            |
+| #   | Criterion / task                              | Test file and name                                                                                                                                                             |
+| --- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | A link "Spotlight" is displayed               | `Navigation.test.tsx`: `shows a link labeled Spotlight` (role link, href `/`)                                                                                                  |
+| 2   | A link "Gallery" is displayed                 | `Navigation.test.tsx`: `shows a link labeled Gallery` (role link, href `/art-pieces`)                                                                                          |
+| 3   | The link of the current page is highlighted   | `Navigation.test.tsx`: `highlights Spotlight on /`, `highlights Gallery on /art-pieces`, `does not highlight Spotlight on /art-pieces` (class `active`; covers the `end` prop) |
+| 4   | Clicking "Spotlight" shows the Spotlight page | `App.test.tsx`: `shows the spotlight after clicking Spotlight` (start on `/art-pieces`, click, expect spotlight image; uses `userEvent`)                                       |
+| 5   | Clicking "Gallery" shows the Gallery page     | `App.test.tsx`: `shows the gallery after clicking Gallery` (start on `/`, click, expect list)                                                                                  |
+| 6   | Unknown URLs show "Page not found"            | `App.test.tsx`: `shows Page not found on an unknown URL`                                                                                                                       |
+| 7   | Task: Navigation rendered once, on all pages  | `App.test.tsx`: `shows the navigation once on every page` (on `/`, `/art-pieces`, `/nope`: exactly one `navigation` landmark)                                                  |
 
 Also check by hand: `npm run dev`, click between the pages, see the active link highlighted, open `http://localhost:3000/nope`.
 
@@ -24,12 +24,12 @@ Note: `@testing-library/user-event` may not be installed. If not, use `fireEvent
 
 ## Files
 
-| File                                    | Change                                                                                                                                                         |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/components/Navigation.tsx`         | New: `<nav>` with two `NavLink`s: "Spotlight" to `/` with `end`, "Gallery" to `/art-pieces`                                                                    |
-| `src/components/Navigation.test.tsx`    | New: tests 1 to 3                                                                                                                                              |
-| `src/App.tsx`                           | Render `<Navigation />` once next to `<h1>`, outside `<Routes>`; add `<Route path="*">` with `<p>Page not found</p>` (outside the loading/error handling)      |
-| `src/App.test.tsx`                      | Add tests 4 to 7                                                                                                                                               |
+| File                                 | Change                                                                                                                                                    |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/components/Navigation.tsx`      | New: `<nav>` with two `NavLink`s: "Spotlight" to `/` with `end`, "Gallery" to `/art-pieces`                                                               |
+| `src/components/Navigation.test.tsx` | New: tests 1 to 3                                                                                                                                         |
+| `src/App.tsx`                        | Render `<Navigation />` once next to `<h1>`, outside `<Routes>`; add `<Route path="*">` with `<p>Page not found</p>` (outside the loading/error handling) |
+| `src/App.test.tsx`                   | Add tests 4 to 7                                                                                                                                          |
 
 Changes to existing tests: none. `src/styles.css` already has styles for `nav` and `nav a.active`, so no style changes.
 
