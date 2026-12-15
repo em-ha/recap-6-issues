@@ -21,9 +21,7 @@ export default function Spotlight({
   if (!piece) return null;
 
   return (
-    <section
-      className={isFavorite(piece.slug) ? "spotlight favorite" : "spotlight"}
-    >
+    <section className="spotlight">
       <img src={piece.imageSource} alt={piece.name} />
       <p>{piece.artist}</p>
       <FavoriteButton

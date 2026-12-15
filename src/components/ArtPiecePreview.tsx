@@ -15,7 +15,7 @@ export default function ArtPiecePreview({
   onToggleFavorite,
 }: ArtPiecePreviewProps) {
   return (
-    <figure className={isFavorite ? "art-piece favorite" : "art-piece"}>
+    <figure className="art-piece">
       <Link to={`/art-pieces/${piece.slug}`}>
         <img src={piece.imageSource} alt={piece.name} />
         <h2>{piece.name}</h2>

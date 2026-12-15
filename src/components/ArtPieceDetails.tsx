@@ -20,9 +20,7 @@ export default function ArtPieceDetails({
   if (!piece) return <p>Art piece not found</p>;
 
   return (
-    <article
-      className={isFavorite(piece.slug) ? "details favorite" : "details"}
-    >
+    <article className="details">
       <img src={piece.imageSource} alt={piece.name} />
       <FavoriteButton
         isFavorite={isFavorite(piece.slug)}

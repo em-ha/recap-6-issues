@@ -92,6 +92,11 @@ nav a.active {
   border-radius: 50%;
 }
 
+.favorite-button:focus-visible {
+  outline: 3px solid #1c7ed6;
+  outline-offset: 2px;
+}
+
 .favorite-button[aria-pressed="true"] {
   color: #d6336c;
 }
