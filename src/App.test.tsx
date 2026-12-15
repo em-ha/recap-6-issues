@@ -11,18 +11,24 @@ const artPieces = [
     name: "First Piece",
     artist: "Ada Artist",
     imageSource: "https://example.com/first.jpg",
+    year: "1565",
+    genre: "Renaissance",
   },
   {
     slug: "second-piece",
     name: "Second Piece",
     artist: "Ben Brush",
     imageSource: "https://example.com/second.jpg",
+    year: "1889",
+    genre: "Post-Impressionism",
   },
   {
     slug: "third-piece",
     name: "Third Piece",
     artist: "Cleo Canvas",
     imageSource: "https://example.com/third.jpg",
+    year: "1503",
+    genre: "Portrait",
   },
 ];
 
@@ -223,3 +229,49 @@ test.each(["/", "/art-pieces", "/nope"])(
     expect(screen.getAllByRole("navigation")).toHaveLength(1);
   }
 );
+
+test("links each art piece to its details page", async () => {
+  renderApp("/art-pieces");
+
+  for (const piece of artPieces) {
+    expect(
+      await screen.findByRole("link", { name: new RegExp(piece.name) })
+    ).toHaveAttribute("href", `/art-pieces/${piece.slug}`);
+  }
+});
+
+test("navigates to the details page after clicking an art piece", async () => {
+  renderApp("/art-pieces");
+
+  await userEvent.click(
+    await screen.findByRole("link", { name: new RegExp(artPieces[0].name) })
+  );
+
+  expect(
+    await screen.findByRole("heading", { level: 2, name: artPieces[0].name })
+  ).toBeInTheDocument();
+  expect(screen.queryByRole("list")).not.toBeInTheDocument();
+});
+
+test("shows the details on /art-pieces/second-piece", async () => {
+  renderApp("/art-pieces/second-piece");
+
+  expect(
+    await screen.findByRole("heading", { level: 2, name: "Second Piece" })
+  ).toBeInTheDocument();
+});
+
+test("shows the gallery after clicking Back", async () => {
+  renderApp("/art-pieces/first-piece");
+
+  await userEvent.click(await screen.findByRole("link", { name: "Back" }));
+
+  expect(await screen.findByRole("list")).toBeInTheDocument();
+});
+
+test("shows Art piece not found for an unknown slug", async () => {
+  renderApp("/art-pieces/unknown");
+
+  expect(await screen.findByText("Art piece not found")).toBeInTheDocument();
+  expect(screen.getByRole("navigation")).toBeInTheDocument();
+});

@@ -3,4 +3,6 @@ export type ArtPiece = {
   name: string;
   artist: string;
   imageSource: string;
+  year: string;
+  genre: string;
 };
