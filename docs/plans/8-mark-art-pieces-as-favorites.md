@@ -33,6 +33,7 @@ Also: `App.test.tsx`: `keeps the favorite when navigating between pages` (favori
 - `package.json` and the lockfile: add `lucide-react` for the heart icon (`npm install lucide-react`).
 
 Changes to existing tests:
+
 - `src/components/ArtPieceDetails.test.tsx`: the render passes the new required props (`isFavorite`, `onToggleFavorite`). No assertions change.
 - `src/App.test.tsx`: no existing test changes.
 
@@ -43,6 +44,7 @@ Persisting favorites (they reset on reload, no localStorage), a favorites-only f
 ## Open questions
 
 None. Decided with the user:
+
 - The heart icon comes from `lucide-react` (added as a dependency).
 - Favorites live in `App` state only and reset on reload. No localStorage.
 
