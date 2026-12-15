@@ -12,7 +12,8 @@ Plan the issue. Do not write application code, tests or configuration.
 ## 1. Plan (read only)
 
 1. Enter Plan mode, if you are not in it already.
-2. Read the issue with `gh issue view $ARGUMENTS`.
+2. If you need to leave the sandbox at anytime, ask for permission even if you are in Plan or Auto mode.
+2.1. Read the issue with `gh issue view $ARGUMENTS`.
 3. Explore the code that matters for this issue: the files it touches, the existing tests and the patterns to follow. Read `CLAUDE.md` if it exists.
 4. Present the plan for approval, with these sections:
    - **Goal:** the value proposition in one or two sentences.
