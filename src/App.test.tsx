@@ -337,42 +337,44 @@ test("removes the favorite after clicking the button again", async () => {
   ).toHaveAttribute("aria-pressed", "false");
 });
 
-test("highlights favorite pieces in the gallery", async () => {
+function heartOf(button: HTMLElement) {
+  return button.querySelector("svg");
+}
+
+test("fills the heart of a favorite piece in the gallery", async () => {
   renderApp("/art-pieces");
 
-  const figure = (
-    await screen.findByRole("img", { name: "First Piece" })
-  ).closest("figure");
-  expect(figure).not.toHaveClass("favorite");
+  const button = await screen.findByRole("button", {
+    name: "Add First Piece to favorites",
+  });
+  expect(heartOf(button)).toHaveAttribute("fill", "none");
 
-  await userEvent.click(
-    screen.getByRole("button", { name: "Add First Piece to favorites" })
-  );
+  await userEvent.click(button);
 
-  expect(figure).toHaveClass("favorite");
+  expect(heartOf(button)).toHaveAttribute("fill", "currentColor");
 });
 
-test("highlights a favorite piece on the details page", async () => {
+test("fills the heart of a favorite piece on the details page", async () => {
   renderApp("/art-pieces/second-piece");
 
-  await userEvent.click(
-    await screen.findByRole("button", { name: "Add Second Piece to favorites" })
-  );
+  const button = await screen.findByRole("button", {
+    name: "Add Second Piece to favorites",
+  });
+  await userEvent.click(button);
 
-  expect(screen.getByRole("article")).toHaveClass("favorite");
+  expect(heartOf(button)).toHaveAttribute("fill", "currentColor");
 });
 
-test("highlights a favorite piece on the spotlight", async () => {
+test("fills the heart of a favorite piece on the spotlight", async () => {
   vi.spyOn(Math, "random").mockReturnValue(0.5);
   renderApp("/");
 
-  await userEvent.click(
-    await screen.findByRole("button", { name: "Add Second Piece to favorites" })
-  );
+  const button = await screen.findByRole("button", {
+    name: "Add Second Piece to favorites",
+  });
+  await userEvent.click(button);
 
-  expect(
-    screen.getByRole("img", { name: "Second Piece" }).closest("section")
-  ).toHaveClass("favorite");
+  expect(heartOf(button)).toHaveAttribute("fill", "currentColor");
 });
 
 test("only changes the clicked piece", async () => {
@@ -382,12 +384,11 @@ test("only changes the clicked piece", async () => {
     await screen.findByRole("button", { name: "Add First Piece to favorites" })
   );
 
-  expect(
-    screen.getByRole("button", { name: "Add Second Piece to favorites" })
-  ).toHaveAttribute("aria-pressed", "false");
-  expect(
-    screen.getByRole("img", { name: "Second Piece" }).closest("figure")
-  ).not.toHaveClass("favorite");
+  const other = screen.getByRole("button", {
+    name: "Add Second Piece to favorites",
+  });
+  expect(other).toHaveAttribute("aria-pressed", "false");
+  expect(heartOf(other)).toHaveAttribute("fill", "none");
 });
 
 test("clicking the favorite button does not open the details page", async () => {
@@ -398,6 +399,8 @@ test("clicking the favorite button does not open the details page", async () => 
   );
 
   expect(screen.getByRole("list")).toBeInTheDocument();
+  expect(screen.queryByRole("article")).not.toBeInTheDocument();
+  expect(screen.queryByRole("link", { name: "Back" })).not.toBeInTheDocument();
 });
 
 test("keeps the favorite when navigating between pages", async () => {
@@ -415,5 +418,5 @@ test("keeps the favorite when navigating between pages", async () => {
       name: "Remove First Piece from favorites",
     })
   ).toHaveAttribute("aria-pressed", "true");
-  expect(screen.getByRole("article")).toHaveClass("favorite");
+  expect(screen.getByRole("article")).toBeInTheDocument();
 });
