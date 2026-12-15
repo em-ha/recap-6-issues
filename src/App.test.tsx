@@ -1,4 +1,5 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { SWRConfig } from "swr";
 
@@ -184,3 +185,41 @@ test("shows an error message on / when the request fails", async () => {
     await screen.findByText("Could not load the art pieces.")
   ).toBeInTheDocument();
 });
+
+test("shows the spotlight after clicking Spotlight", async () => {
+  renderApp("/art-pieces");
+  await screen.findByRole("list");
+
+  await userEvent.click(screen.getByRole("link", { name: "Spotlight" }));
+
+  expect(await screen.findByRole("img")).toBeInTheDocument();
+  expect(screen.queryByRole("list")).not.toBeInTheDocument();
+});
+
+test("shows the gallery after clicking Gallery", async () => {
+  renderApp("/");
+  await screen.findByRole("img");
+
+  await userEvent.click(screen.getByRole("link", { name: "Gallery" }));
+
+  expect(await screen.findByRole("list")).toBeInTheDocument();
+});
+
+test("shows Page not found on an unknown URL", async () => {
+  await act(async () => {
+    renderApp("/nope");
+  });
+
+  expect(screen.getByText("Page not found")).toBeInTheDocument();
+});
+
+test.each(["/", "/art-pieces", "/nope"])(
+  "shows the navigation once on %s",
+  async (path) => {
+    await act(async () => {
+      renderApp(path);
+    });
+
+    expect(screen.getAllByRole("navigation")).toHaveLength(1);
+  }
+);
