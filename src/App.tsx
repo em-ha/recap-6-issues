@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from "react";
-import { Route, Routes } from "react-router";
+import { lazy, Suspense, useState, type ReactNode } from "react";
+import { Route, Routes, useLocation } from "react-router";
 import useSWR from "swr";
 
 import ArtPieceDetails from "./components/ArtPieceDetails";
@@ -12,12 +12,18 @@ import "./styles.css";
 
 const ART_PIECES_URL = "https://example-apis.vercel.app/api/art";
 
+// only in development, so the style guide is left out of the live site
+const StyleGuide = import.meta.env.DEV
+  ? lazy(() => import("./styleguide/StyleGuide"))
+  : null;
+
 export default function App() {
   const {
     data: pieces = [],
     error,
     isLoading,
   } = useSWR(ART_PIECES_URL, fetcher);
+  const { pathname } = useLocation();
 
   const [piecesInfo, setPiecesInfo] = useState<ArtPieceInfo[]>([]);
 
@@ -68,6 +74,22 @@ export default function App() {
         isFavorite={isFavorite}
         onToggleFavorite={toggleFavorite}
       />
+    );
+  }
+
+  // the style guide has its own layout, without the app's title and navigation
+  if (StyleGuide && /^\/styleguide(\/|$)/.test(pathname)) {
+    return (
+      <Routes>
+        <Route
+          path="/styleguide/*"
+          element={renderWithPieces((p) => (
+            <Suspense fallback={<p>Loading style guide…</p>}>
+              <StyleGuide pieces={p} />
+            </Suspense>
+          ))}
+        />
+      </Routes>
     );
   }
 

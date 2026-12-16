@@ -1,0 +1,122 @@
+.styleguide {
+  display: flex;
+  align-items: flex-start;
+}
+
+/* the class names override the app's global nav and main styles */
+.styleguide-drawer {
+  position: sticky;
+  top: 0;
+  flex: 0 0 13rem;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--space-4);
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--color-white);
+  border-right: 1px solid var(--color-line);
+}
+
+.styleguide-drawer a {
+  color: var(--color-grey-mid);
+}
+
+.styleguide-drawer a.active {
+  font-weight: bold;
+  color: var(--color-ink);
+}
+
+.styleguide-page {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-4) var(--space-6);
+}
+
+.styleguide-item {
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.styleguide-item dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-4);
+  font-size: var(--font-size-small);
+}
+
+.styleguide-item dd {
+  margin: 0;
+}
+
+.styleguide-state {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0 var(--space-6) var(--space-4) 0;
+  vertical-align: top;
+}
+
+.styleguide-state .art-piece,
+.styleguide-state .details {
+  width: 18rem;
+}
+
+.styleguide-label {
+  display: block;
+  font-size: var(--font-size-small);
+  color: var(--color-grey-mid);
+}
+
+.styleguide-anchor {
+  position: relative;
+  width: 3.5rem;
+  height: 3.5rem;
+  background: var(--color-grey-light);
+}
+
+.styleguide-tokens {
+  border-spacing: var(--space-4) var(--space-2);
+  text-align: left;
+}
+
+.styleguide-swatch {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--color-grey-light);
+  border: 1px solid var(--color-line-strong);
+}
+
+.styleguide-space {
+  display: block;
+  height: 1rem;
+  background: var(--color-focus);
+}
+
+.styleguide-screens {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+/* the frames keep their real width and are scaled down to fit side by side */
+.styleguide-screens > div {
+  height: 360px;
+  overflow: hidden;
+  border: 1px solid var(--color-line-strong);
+}
+
+.styleguide-screen-phone {
+  width: 176px;
+}
+
+.styleguide-screen-desktop {
+  width: 576px;
+}
+
+.styleguide-screens iframe {
+  border: none;
+  transform: scale(0.45);
+  transform-origin: top left;
+}
