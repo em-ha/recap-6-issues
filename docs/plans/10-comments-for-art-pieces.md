@@ -17,7 +17,7 @@ In this order.
    - `src/components/Comments.test.tsx`: `lists the comments in the given order`, `shows No comments yet without comments`
 2. Each comment's text is displayed.
    - `Comments.test.tsx`: `shows the text of each comment`
-3. Each comment's date and time are displayed (`toLocaleString()`).
+3. Each comment's date and time are displayed (DD/MM/YYYY and the time, `toLocaleString("en-GB")`).
    - `Comments.test.tsx`: `shows the date and time of each comment`
 4. A form with a text field and a submit button.
    - `src/components/CommentForm.test.tsx`: `shows a text field and a submit button`

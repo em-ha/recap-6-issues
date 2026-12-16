@@ -16,7 +16,7 @@ export default function Comments({ comments }: CommentsProps) {
             <li key={comment.date}>
               {comment.text}
               <time dateTime={comment.date}>
-                {new Date(comment.date).toLocaleString()}
+                {new Date(comment.date).toLocaleString("en-GB")}
               </time>
             </li>
           ))}
