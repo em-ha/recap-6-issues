@@ -48,3 +48,18 @@ test("does not highlight Spotlight on /art-pieces", () => {
     "active"
   );
 });
+
+test("shows a link labeled Favorites", () => {
+  renderNavigation();
+
+  expect(screen.getByRole("link", { name: "Favorites" })).toHaveAttribute(
+    "href",
+    "/favorites"
+  );
+});
+
+test("highlights Favorites on /favorites", () => {
+  renderNavigation("/favorites");
+
+  expect(screen.getByRole("link", { name: "Favorites" })).toHaveClass("active");
+});
