@@ -1,18 +1,24 @@
 import { Link, useLocation, useParams } from "react-router";
 
-import type { ArtPiece } from "../types";
+import type { ArtPiece, ArtPieceComment } from "../types";
+import CommentForm from "./CommentForm";
+import Comments from "./Comments";
 import FavoriteButton from "./FavoriteButton";
 
 type ArtPieceDetailsProps = {
   pieces: ArtPiece[];
   isFavorite: (slug: string) => boolean;
   onToggleFavorite: (slug: string) => void;
+  comments: (slug: string) => ArtPieceComment[];
+  onAddComment: (slug: string, text: string) => void;
 };
 
 export default function ArtPieceDetails({
   pieces,
   isFavorite,
   onToggleFavorite,
+  comments,
+  onAddComment,
 }: ArtPieceDetailsProps) {
   const { slug } = useParams();
   const location = useLocation();
@@ -35,6 +41,8 @@ export default function ArtPieceDetails({
       <p>{piece.year}</p>
       <p>{piece.genre}</p>
       <Link to={from}>Back</Link>
+      <Comments comments={comments(piece.slug)} />
+      <CommentForm onSubmitComment={(text) => onAddComment(piece.slug, text)} />
     </article>
   );
 }

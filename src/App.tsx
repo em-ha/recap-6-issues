@@ -25,16 +25,31 @@ export default function App() {
     return piecesInfo.some((info) => info.slug === slug && info.isFavorite);
   }
 
-  function toggleFavorite(slug: string) {
+  function updateInfo(
+    slug: string,
+    update: (info: ArtPieceInfo) => ArtPieceInfo
+  ) {
     setPiecesInfo((current) =>
       current.some((info) => info.slug === slug)
-        ? current.map((info) =>
-            info.slug === slug
-              ? { ...info, isFavorite: !info.isFavorite }
-              : info
-          )
-        : [...current, { slug, isFavorite: true }]
+        ? current.map((info) => (info.slug === slug ? update(info) : info))
+        : [...current, update({ slug, isFavorite: false, comments: [] })]
     );
+  }
+
+  function toggleFavorite(slug: string) {
+    updateInfo(slug, (info) => ({ ...info, isFavorite: !info.isFavorite }));
+  }
+
+  function getComments(slug: string) {
+    return piecesInfo.find((info) => info.slug === slug)?.comments ?? [];
+  }
+
+  function addComment(slug: string, text: string) {
+    const comment = { text, date: new Date().toISOString() };
+    updateInfo(slug, (info) => ({
+      ...info,
+      comments: [comment, ...info.comments],
+    }));
   }
 
   function renderWithPieces(render: (pieces: ArtPiece[]) => ReactNode) {
@@ -88,6 +103,8 @@ export default function App() {
               pieces={p}
               isFavorite={isFavorite}
               onToggleFavorite={toggleFavorite}
+              comments={getComments}
+              onAddComment={addComment}
             />
           ))}
         />

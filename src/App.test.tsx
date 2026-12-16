@@ -567,3 +567,73 @@ test("shows an error message on /favorites when the request fails", async () => 
   // a failed request must not look like an empty list
   expect(screen.queryByText("No favorites yet")).not.toBeInTheDocument();
 });
+
+test("shows a Comments section on the details page", async () => {
+  renderApp("/art-pieces/first-piece");
+
+  expect(
+    await screen.findByRole("region", { name: "Comments" })
+  ).toBeInTheDocument();
+});
+
+test("shows the comment form on the details page", async () => {
+  renderApp("/art-pieces/first-piece");
+
+  expect(
+    await screen.findByRole("textbox", { name: "Comment" })
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole("button", { name: "Add comment" })
+  ).toBeInTheDocument();
+});
+
+async function addComment(text: string) {
+  await userEvent.type(
+    await screen.findByRole("textbox", { name: "Comment" }),
+    text
+  );
+  await userEvent.click(screen.getByRole("button", { name: "Add comment" }));
+}
+
+test("adds a submitted comment to the list", async () => {
+  renderApp("/art-pieces/first-piece");
+
+  await addComment("Great light");
+
+  expect(screen.getByRole("listitem")).toHaveTextContent("Great light");
+  expect(screen.queryByText("No comments yet")).not.toBeInTheDocument();
+});
+
+test("lists the newest comment first", async () => {
+  renderApp("/art-pieces/first-piece");
+
+  await addComment("First thought");
+  await addComment("Second thought");
+
+  const items = screen.getAllByRole("listitem");
+  expect(items[0]).toHaveTextContent("Second thought");
+  expect(items[1]).toHaveTextContent("First thought");
+});
+
+test("adds the comment only to that art piece", async () => {
+  renderApp("/art-pieces/first-piece");
+  await addComment("Great light");
+
+  await userEvent.click(screen.getByRole("link", { name: "Gallery" }));
+  await userEvent.click(screen.getByRole("link", { name: /Second Piece/ }));
+
+  expect(screen.getByText("No comments yet")).toBeInTheDocument();
+  expect(screen.queryByText("Great light")).not.toBeInTheDocument();
+});
+
+test("keeps the comments when a piece is marked as favorite", async () => {
+  renderApp("/art-pieces/first-piece");
+  await addComment("Great light");
+
+  await markFavorite("First Piece");
+
+  expect(screen.getByRole("listitem")).toHaveTextContent("Great light");
+  expect(
+    screen.getByRole("button", { name: "Remove First Piece from favorites" })
+  ).toHaveAttribute("aria-pressed", "true");
+});

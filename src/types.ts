@@ -10,4 +10,10 @@ export type ArtPiece = {
 export type ArtPieceInfo = {
   slug: string;
   isFavorite: boolean;
+  comments: ArtPieceComment[];
+};
+
+export type ArtPieceComment = {
+  text: string;
+  date: string;
 };
