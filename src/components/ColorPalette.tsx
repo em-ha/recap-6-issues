@@ -1,0 +1,21 @@
+type ColorPaletteProps = {
+  colors: string[];
+};
+
+export default function ColorPalette({ colors }: ColorPaletteProps) {
+  return (
+    <section aria-labelledby="color-palette-heading">
+      <h3 id="color-palette-heading">Color palette</h3>
+      <ul className="palette">
+        {colors.map((color) => (
+          <li
+            key={color}
+            aria-label={color}
+            title={color}
+            style={{ backgroundColor: color }}
+          />
+        ))}
+      </ul>
+    </section>
+  );
+}
