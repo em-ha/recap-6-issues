@@ -11,3 +11,8 @@ export type ArtPieceInfo = {
   slug: string;
   isFavorite: boolean;
 };
+
+export type ArtPieceComment = {
+  text: string;
+  date: string;
+};
