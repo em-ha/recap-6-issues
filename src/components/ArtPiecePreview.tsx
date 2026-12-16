@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 
 import type { ArtPiece } from "../types";
 import FavoriteButton from "./FavoriteButton";
@@ -14,9 +14,11 @@ export default function ArtPiecePreview({
   isFavorite,
   onToggleFavorite,
 }: ArtPiecePreviewProps) {
+  const { pathname } = useLocation();
+
   return (
     <figure className="art-piece">
-      <Link to={`/art-pieces/${piece.slug}`}>
+      <Link to={`/art-pieces/${piece.slug}`} state={{ from: pathname }}>
         <img src={piece.imageSource} alt={piece.name} />
         <h2>{piece.name}</h2>
       </Link>
