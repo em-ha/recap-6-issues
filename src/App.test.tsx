@@ -437,6 +437,13 @@ test("shows the favorites page after clicking Favorites", async () => {
 
   await openFavorites();
 
+  expect(screen.getByRole("link", { name: "Favorites" })).toHaveAttribute(
+    "aria-current",
+    "page"
+  );
+  expect(
+    screen.queryByRole("heading", { name: "Second Piece" })
+  ).not.toBeInTheDocument();
   expect(screen.queryByText("Page not found")).not.toBeInTheDocument();
   expect(screen.getByRole("list")).toBeInTheDocument();
 });
@@ -466,6 +473,7 @@ test("shows image, title and artist of a favorite", async () => {
 
   await openFavorites();
 
+  expect(screen.getAllByRole("listitem")).toHaveLength(1);
   expect(screen.getByRole("img", { name: "First Piece" })).toHaveAttribute(
     "src",
     artPieces[0].imageSource
@@ -543,5 +551,19 @@ test("shows a loading message on /favorites while fetching", () => {
 
   expect(screen.getByText("Loading art pieces…")).toBeInTheDocument();
   // an unloaded list must not look like an empty one
+  expect(screen.queryByText("No favorites yet")).not.toBeInTheDocument();
+});
+
+test("shows an error message on /favorites when the request fails", async () => {
+  vi.mocked(fetch).mockResolvedValue(
+    Response.json({ message: "Server error" }, { status: 500 })
+  );
+
+  renderApp("/favorites");
+
+  expect(
+    await screen.findByText("Could not load the art pieces.")
+  ).toBeInTheDocument();
+  // a failed request must not look like an empty list
   expect(screen.queryByText("No favorites yet")).not.toBeInTheDocument();
 });
