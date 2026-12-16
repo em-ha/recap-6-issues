@@ -1,6 +1,7 @@
 import { Link, useLocation, useParams } from "react-router";
 
 import type { ArtPiece, ArtPieceComment } from "../types";
+import ColorPalette from "./ColorPalette";
 import CommentForm from "./CommentForm";
 import Comments from "./Comments";
 import FavoriteButton from "./FavoriteButton";
@@ -40,6 +41,7 @@ export default function ArtPieceDetails({
       <p>{piece.artist}</p>
       <p>{piece.year}</p>
       <p>{piece.genre}</p>
+      <ColorPalette colors={piece.colors} />
       <Link to={from}>Back</Link>
       <Comments comments={comments(piece.slug)} />
       <CommentForm onSubmitComment={(text) => onAddComment(piece.slug, text)} />
