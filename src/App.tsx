@@ -43,6 +43,19 @@ export default function App() {
     return render(pieces);
   }
 
+  function renderFavorites(pieces: ArtPiece[]) {
+    const favorites = pieces.filter((piece) => isFavorite(piece.slug));
+    if (favorites.length === 0) return <p>No favorites yet</p>;
+
+    return (
+      <ArtPieces
+        pieces={favorites}
+        isFavorite={isFavorite}
+        onToggleFavorite={toggleFavorite}
+      />
+    );
+  }
+
   return (
     <main>
       <h1>Art Gallery</h1>
@@ -78,6 +91,7 @@ export default function App() {
             />
           ))}
         />
+        <Route path="/favorites" element={renderWithPieces(renderFavorites)} />
         <Route path="*" element={<p>Page not found</p>} />
       </Routes>
     </main>
