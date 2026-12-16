@@ -24,6 +24,8 @@ function renderDetails() {
               pieces={[piece]}
               isFavorite={() => false}
               onToggleFavorite={() => {}}
+              comments={() => []}
+              onAddComment={() => {}}
             />
           }
         />
