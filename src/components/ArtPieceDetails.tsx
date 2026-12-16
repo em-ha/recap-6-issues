@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router";
+import { Link, useLocation, useParams } from "react-router";
 
 import type { ArtPiece } from "../types";
 import FavoriteButton from "./FavoriteButton";
@@ -15,6 +15,9 @@ export default function ArtPieceDetails({
   onToggleFavorite,
 }: ArtPieceDetailsProps) {
   const { slug } = useParams();
+  const location = useLocation();
+  // set by the list that linked here, missing after a direct visit
+  const { from = "/art-pieces" } = (location.state ?? {}) as { from?: string };
   const piece = pieces.find((p) => p.slug === slug);
 
   if (!piece) return <p>Art piece not found</p>;
@@ -31,7 +34,7 @@ export default function ArtPieceDetails({
       <p>{piece.artist}</p>
       <p>{piece.year}</p>
       <p>{piece.genre}</p>
-      <Link to="/art-pieces">Back</Link>
+      <Link to={from}>Back</Link>
     </article>
   );
 }

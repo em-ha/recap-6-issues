@@ -420,3 +420,150 @@ test("keeps the favorite when navigating between pages", async () => {
   ).toHaveAttribute("aria-pressed", "true");
   expect(screen.getByRole("article")).toBeInTheDocument();
 });
+
+async function markFavorite(name: string) {
+  await userEvent.click(
+    await screen.findByRole("button", { name: `Add ${name} to favorites` })
+  );
+}
+
+async function openFavorites() {
+  await userEvent.click(screen.getByRole("link", { name: "Favorites" }));
+}
+
+test("shows the favorites page after clicking Favorites", async () => {
+  renderApp("/art-pieces");
+  await markFavorite("First Piece");
+
+  await openFavorites();
+
+  expect(screen.getByRole("link", { name: "Favorites" })).toHaveAttribute(
+    "aria-current",
+    "page"
+  );
+  expect(
+    screen.queryByRole("heading", { name: "Second Piece" })
+  ).not.toBeInTheDocument();
+  expect(screen.queryByText("Page not found")).not.toBeInTheDocument();
+  expect(screen.getByRole("list")).toBeInTheDocument();
+});
+
+test("lists only the favorite pieces on /favorites", async () => {
+  renderApp("/art-pieces");
+  await markFavorite("First Piece");
+  await markFavorite("Third Piece");
+
+  await openFavorites();
+
+  expect(screen.getAllByRole("listitem")).toHaveLength(2);
+  expect(
+    screen.getByRole("heading", { name: "First Piece" })
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole("heading", { name: "Third Piece" })
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByRole("heading", { name: "Second Piece" })
+  ).not.toBeInTheDocument();
+});
+
+test("shows image, title and artist of a favorite", async () => {
+  renderApp("/art-pieces");
+  await markFavorite("First Piece");
+
+  await openFavorites();
+
+  expect(screen.getAllByRole("listitem")).toHaveLength(1);
+  expect(screen.getByRole("img", { name: "First Piece" })).toHaveAttribute(
+    "src",
+    artPieces[0].imageSource
+  );
+  expect(
+    screen.getByRole("heading", { level: 2, name: "First Piece" })
+  ).toBeInTheDocument();
+  expect(screen.getByText("Ada Artist")).toBeInTheDocument();
+});
+
+test("shows an active favorite button on each favorite", async () => {
+  renderApp("/art-pieces");
+  await markFavorite("First Piece");
+  await markFavorite("Third Piece");
+
+  await openFavorites();
+
+  const buttons = screen.getAllByRole("button");
+  expect(buttons).toHaveLength(2);
+  for (const button of buttons) {
+    expect(button).toHaveAttribute("aria-pressed", "true");
+  }
+});
+
+test("removes a piece from the favorites page after clicking its button", async () => {
+  renderApp("/art-pieces");
+  await markFavorite("First Piece");
+  await markFavorite("Third Piece");
+  await openFavorites();
+
+  await userEvent.click(
+    screen.getByRole("button", { name: "Remove First Piece from favorites" })
+  );
+
+  expect(screen.getAllByRole("listitem")).toHaveLength(1);
+  expect(
+    screen.queryByRole("heading", { name: "First Piece" })
+  ).not.toBeInTheDocument();
+});
+
+test("shows No favorites yet when nothing is marked", async () => {
+  renderApp("/favorites");
+
+  expect(await screen.findByText("No favorites yet")).toBeInTheDocument();
+  expect(screen.queryByRole("list")).not.toBeInTheDocument();
+});
+
+test("shows No favorites yet after removing the last favorite", async () => {
+  renderApp("/art-pieces");
+  await markFavorite("First Piece");
+  await openFavorites();
+
+  await userEvent.click(
+    screen.getByRole("button", { name: "Remove First Piece from favorites" })
+  );
+
+  expect(screen.getByText("No favorites yet")).toBeInTheDocument();
+});
+
+test("goes back to the favorites page after clicking Back", async () => {
+  renderApp("/art-pieces");
+  await markFavorite("First Piece");
+  await openFavorites();
+  await userEvent.click(screen.getByRole("link", { name: /First Piece/ }));
+
+  await userEvent.click(screen.getByRole("link", { name: "Back" }));
+
+  expect(screen.getAllByRole("listitem")).toHaveLength(1);
+});
+
+test("shows a loading message on /favorites while fetching", () => {
+  vi.mocked(fetch).mockReturnValue(new Promise(() => {}));
+
+  renderApp("/favorites");
+
+  expect(screen.getByText("Loading art pieces…")).toBeInTheDocument();
+  // an unloaded list must not look like an empty one
+  expect(screen.queryByText("No favorites yet")).not.toBeInTheDocument();
+});
+
+test("shows an error message on /favorites when the request fails", async () => {
+  vi.mocked(fetch).mockResolvedValue(
+    Response.json({ message: "Server error" }, { status: 500 })
+  );
+
+  renderApp("/favorites");
+
+  expect(
+    await screen.findByText("Could not load the art pieces.")
+  ).toBeInTheDocument();
+  // a failed request must not look like an empty list
+  expect(screen.queryByText("No favorites yet")).not.toBeInTheDocument();
+});
