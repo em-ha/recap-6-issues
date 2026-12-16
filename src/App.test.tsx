@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { SWRConfig } from "swr";
@@ -13,6 +13,7 @@ const artPieces = [
     imageSource: "https://example.com/first.jpg",
     year: "1565",
     genre: "Renaissance",
+    colors: ["#37412E", "#8D7332"],
   },
   {
     slug: "second-piece",
@@ -21,6 +22,7 @@ const artPieces = [
     imageSource: "https://example.com/second.jpg",
     year: "1889",
     genre: "Post-Impressionism",
+    colors: ["#838665", "#718F98"],
   },
   {
     slug: "third-piece",
@@ -29,6 +31,7 @@ const artPieces = [
     imageSource: "https://example.com/third.jpg",
     year: "1503",
     genre: "Portrait",
+    colors: ["#9DA59E", "#222831"],
   },
 ];
 
@@ -250,7 +253,9 @@ test("navigates to the details page after clicking an art piece", async () => {
   expect(
     await screen.findByRole("heading", { level: 2, name: artPieces[0].name })
   ).toBeInTheDocument();
-  expect(screen.queryByRole("list")).not.toBeInTheDocument();
+  expect(
+    screen.queryByRole("heading", { name: artPieces[1].name })
+  ).not.toBeInTheDocument();
 });
 
 test("shows the details on /art-pieces/second-piece", async () => {
@@ -266,7 +271,9 @@ test("shows the gallery after clicking Back", async () => {
 
   await userEvent.click(await screen.findByRole("link", { name: "Back" }));
 
-  expect(await screen.findByRole("list")).toBeInTheDocument();
+  expect(
+    await screen.findByRole("heading", { name: "Second Piece" })
+  ).toBeInTheDocument();
 });
 
 test("shows Art piece not found for an unknown slug", async () => {
@@ -595,12 +602,18 @@ async function addComment(text: string) {
   await userEvent.click(screen.getByRole("button", { name: "Add comment" }));
 }
 
+function commentSection() {
+  return within(screen.getByRole("region", { name: "Comments" }));
+}
+
 test("adds a submitted comment to the list", async () => {
   renderApp("/art-pieces/first-piece");
 
   await addComment("Great light");
 
-  expect(screen.getByRole("listitem")).toHaveTextContent("Great light");
+  expect(commentSection().getByRole("listitem")).toHaveTextContent(
+    "Great light"
+  );
   expect(screen.queryByText("No comments yet")).not.toBeInTheDocument();
 });
 
@@ -610,7 +623,7 @@ test("lists the newest comment first", async () => {
   await addComment("First thought");
   await addComment("Second thought");
 
-  const items = screen.getAllByRole("listitem");
+  const items = commentSection().getAllByRole("listitem");
   expect(items[0]).toHaveTextContent("Second thought");
   expect(items[1]).toHaveTextContent("First thought");
 });
@@ -632,8 +645,21 @@ test("keeps the comments when a piece is marked as favorite", async () => {
 
   await markFavorite("First Piece");
 
-  expect(screen.getByRole("listitem")).toHaveTextContent("Great light");
+  expect(commentSection().getByRole("listitem")).toHaveTextContent(
+    "Great light"
+  );
   expect(
     screen.getByRole("button", { name: "Remove First Piece from favorites" })
   ).toHaveAttribute("aria-pressed", "true");
+});
+
+test("shows the color palette of the art piece on the details page", async () => {
+  renderApp("/art-pieces/second-piece");
+
+  const palette = await screen.findByRole("region", { name: "Color palette" });
+  const items = within(palette).getAllByRole("listitem");
+
+  expect(items).toHaveLength(2);
+  expect(items[0]).toHaveAccessibleName("#838665");
+  expect(items[1]).toHaveAccessibleName("#718F98");
 });

@@ -8,6 +8,7 @@ const pieces: ArtPiece[] = ["a", "b", "c", "d"].map((slug) => ({
   imageSource: `https://example.com/${slug}.jpg`,
   year: "2000",
   genre: `Genre ${slug}`,
+  colors: ["#37412E"],
 }));
 
 afterEach(() => {
