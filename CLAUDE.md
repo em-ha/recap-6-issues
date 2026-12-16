@@ -27,6 +27,8 @@
 - Tests sit next to the file they test, as `*.test.tsx` or `*.test.ts`.
 - Format as set in `.prettierrc.json`.
 - Vitest is set up in `vite.config.ts`. Do not add a `vitest.config.ts`.
+- When you add or change a component, update its style guide entry in `src/styleguide/entries.ts` and the states shown in `src/styleguide/levels/`. "Uses" and "Used in" are generated; do not type them.
+- Ask before adding a token to `src/styles.css`.
 - One issue per branch (`feature/<n>-<slug>`) and per pull request. Plans are in `docs/plans/`.
 
 ## Off limits
