@@ -32,12 +32,12 @@ In this order.
 
 ### Changes to existing tests
 
-Test data, one new test, and four narrowed tests (approved during implementation, because the palette is a second list on the details page). The other tests and assertions do not change.
+Test data, one new test, and five narrowed tests (approved during implementation, because the palette is a second list on the details page). The other tests and assertions do not change.
 
 - `src/components/ArtPieceDetails.test.tsx`: add `colors` to the typed `piece`, otherwise the type check fails.
 - `src/getRandomArtPiece.test.ts`: add `colors` to the typed `pieces`, for the same reason.
 - `src/App.test.tsx`: add `colors` to the `artPieces` fixtures, and add the new test.
-- `src/App.test.tsx`: `adds a submitted comment to the list`, `lists the newest comment first` and `keeps the comments when a piece is marked as favorite` search for list items inside the Comments section only. `navigates to the details page after clicking an art piece` checks that another piece is gone instead of that there is no list.
+- `src/App.test.tsx`: `adds a submitted comment to the list`, `lists the newest comment first` and `keeps the comments when a piece is marked as favorite` search for list items inside the Comments section only. `navigates to the details page after clicking an art piece` checks that another piece is gone instead of that there is no list. `shows the gallery after clicking Back` looks for another piece instead of any list (found in review).
 
 ## Out of scope
 

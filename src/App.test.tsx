@@ -271,7 +271,9 @@ test("shows the gallery after clicking Back", async () => {
 
   await userEvent.click(await screen.findByRole("link", { name: "Back" }));
 
-  expect(await screen.findByRole("list")).toBeInTheDocument();
+  expect(
+    await screen.findByRole("heading", { name: "Second Piece" })
+  ).toBeInTheDocument();
 });
 
 test("shows Art piece not found for an unknown slug", async () => {
