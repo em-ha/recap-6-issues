@@ -17,8 +17,9 @@ export default function Screens({ piece }: { piece: ArtPiece }) {
     <>
       <h2>Templates and pages</h2>
       <p>
-        One shared template: title, centred column and bottom navigation. Each
-        screen below is a separate copy of the app, so favorites start empty.
+        One shared template: a header with the navigation at the top, and a
+        centred column. Each screen below is a separate copy of the app, so
+        favorites start empty.
       </p>
       {screens.map(([name, path]) => (
         <div key={name}>

@@ -30,7 +30,7 @@ test("lists every token in the stylesheet with its value and a sample", () => {
   renderStyleGuide();
 
   const rows = screen.getAllByRole("row").slice(1);
-  expect(rows).toHaveLength(22);
+  expect(rows).toHaveLength(31);
   const highlight = screen.getByRole("row", { name: /--color-highlight/ });
   expect(highlight).toHaveTextContent("#ff9f2e");
   expect(highlight.querySelector("td:last-child span")).toBeInTheDocument();

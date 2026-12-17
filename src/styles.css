@@ -8,6 +8,7 @@
   --color-input-edge: rgb(255 255 255 / 45%);
   --color-overlay: rgb(0 0 0 / 55%);
   --color-overlay-edge: rgb(255 255 255 / 40%);
+  --color-header-glass: rgb(14 14 17 / 85%);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -19,10 +20,18 @@
   --font-serif: "Gelasio", Georgia, serif;
   --font-sans: "Libre Franklin", Helvetica, sans-serif;
   --font-size-small: 0.8rem;
+  --font-size-masthead: clamp(26px, 14px + 2vw, 40px);
+  --font-size-masthead-compact: 18px;
+  --font-size-nav: 13px;
+  --letter-spacing-masthead: 0.3em;
+  --letter-spacing-nav: 0.12em;
   --line-height: 1.5;
   --radius-card: 0.5rem;
   --radius-input: 12px;
   --radius-round: 9999px;
+  --blur-header: 18px;
+  --saturation-header: 1.4;
+  --duration-header: 0.25s;
 }
 
 *,
@@ -42,21 +51,70 @@ body {
 main {
   max-width: 60rem;
   margin: 0 auto;
-  padding: var(--space-4) var(--space-4) var(--space-20);
+  padding: var(--space-4);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-6) var(--space-4) var(--space-4);
+  background: var(--color-header-glass);
+  backdrop-filter: blur(var(--blur-header)) saturate(var(--saturation-header));
+  transition: padding var(--duration-header);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: var(--font-size-masthead);
+  font-weight: inherit;
+  letter-spacing: var(--letter-spacing-masthead);
+  text-transform: uppercase;
+  transition: font-size var(--duration-header);
+}
+
+.header nav {
+  font-size: var(--font-size-nav);
+  letter-spacing: var(--letter-spacing-nav);
+  text-transform: uppercase;
+}
+
+.header.compact {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+}
+
+.header.compact h1 {
+  font-size: var(--font-size-masthead-compact);
+}
+
+@media (max-width: 700px) {
+  .header.compact {
+    flex-direction: column;
+    gap: var(--space-1);
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .header h1 {
+    transition: none;
+  }
 }
 
 nav {
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 1;
   display: flex;
   justify-content: center;
   gap: var(--space-6);
-  padding: var(--space-4);
   font-family: var(--font-sans);
-  background: var(--color-background);
 }
 
 a {
