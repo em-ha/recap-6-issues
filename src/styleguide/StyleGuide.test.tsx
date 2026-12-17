@@ -30,7 +30,7 @@ test("lists every token in the stylesheet with its value and a sample", () => {
   renderStyleGuide();
 
   const rows = screen.getAllByRole("row").slice(1);
-  expect(rows).toHaveLength(19);
+  expect(rows).toHaveLength(22);
   const highlight = screen.getByRole("row", { name: /--color-highlight/ });
   expect(highlight).toHaveTextContent("#ff9f2e");
   expect(highlight.querySelector("td:last-child span")).toBeInTheDocument();
@@ -130,7 +130,7 @@ test("opens and closes the drawer with the menu button", async () => {
 
 test("shows what each component uses, where it is used and a usage note", () => {
   const examples = [
-    ["atoms", "Favorite button", "Marks one artwork", "heart icon"],
+    ["atoms", "Favorite button", "Marks one artwork", "bookmark icon"],
     ["molecules", "Art piece preview", "One artwork in a list", "link"],
     ["organisms", "Art pieces grid", "Columns are added", "--space-6"],
   ];

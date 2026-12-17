@@ -48,3 +48,44 @@ test("names colour tokens by their job", () => {
       /white|black|grey|gray|red|blue|green|amber|ink|paper|[\da-f]{6}/
     );
 });
+
+function ruleOf(selector: string) {
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  return new RegExp(`\\n${escaped} \\{([^}]*)\\}`).exec(styles)?.[1] ?? "";
+}
+
+function declaration(rule: string, property: string) {
+  return new RegExp(`(?:^|[\\s;])${property}:\\s*([^;]+);`)
+    .exec(rule)?.[1]
+    .trim();
+}
+
+test("shows a saved bookmark in the dark colour on the highlight", () => {
+  const rule = ruleOf('.favorite-button[aria-pressed="true"]');
+
+  expect(declaration(rule, "color")).toBe("var(--color-on-highlight)");
+  expect(declaration(rule, "background")).toBe("var(--color-highlight)");
+});
+
+test("sizes the bookmark button as a 36px circle, 12px from the top right", () => {
+  const rule = ruleOf(".favorite-button");
+
+  expect(token("--space-3")).toBe("0.75rem");
+  expect(declaration(rule, "width")).toBe("36px");
+  expect(declaration(rule, "height")).toBe("36px");
+  expect(declaration(rule, "top")).toBe("var(--space-3)");
+  expect(declaration(rule, "right")).toBe("var(--space-3)");
+  expect(declaration(rule, "border-radius")).toBe("var(--radius-round)");
+});
+
+test("keeps the focus outline on buttons", () => {
+  const focus = ruleOf(
+    "a:focus-visible,\nbutton:focus-visible,\ninput:focus-visible"
+  );
+
+  expect(declaration(focus, "outline")).toBe(
+    "2px solid var(--color-highlight)"
+  );
+  expect(ruleOf(".favorite-button")).not.toMatch(/outline/);
+});

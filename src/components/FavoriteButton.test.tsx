@@ -38,20 +38,20 @@ test("shows the favorite state", () => {
   ).toHaveAttribute("aria-pressed", "true");
 });
 
-test("fills the heart for a favorite", () => {
+test("fills the bookmark for a favorite", () => {
   renderButton(true);
 
-  expect(screen.getByRole("button").querySelector("svg")).toHaveAttribute(
-    "fill",
-    "currentColor"
-  );
+  const icon = screen.getByRole("button").querySelector("svg");
+
+  expect(icon).toHaveClass("lucide-bookmark");
+  expect(icon).toHaveAttribute("fill", "currentColor");
 });
 
-test("does not fill the heart for a non-favorite", () => {
+test("does not fill the bookmark for a non-favorite", () => {
   renderButton(false);
 
-  expect(screen.getByRole("button").querySelector("svg")).toHaveAttribute(
-    "fill",
-    "none"
-  );
+  const icon = screen.getByRole("button").querySelector("svg");
+
+  expect(icon).toHaveClass("lucide-bookmark");
+  expect(icon).toHaveAttribute("fill", "none");
 });

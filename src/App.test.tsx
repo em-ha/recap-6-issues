@@ -344,24 +344,24 @@ test("removes the favorite after clicking the button again", async () => {
   ).toHaveAttribute("aria-pressed", "false");
 });
 
-function heartOf(button: HTMLElement) {
+function bookmarkOf(button: HTMLElement) {
   return button.querySelector("svg");
 }
 
-test("fills the heart of a favorite piece in the gallery", async () => {
+test("fills the bookmark of a favorite piece in the gallery", async () => {
   renderApp("/art-pieces");
 
   const button = await screen.findByRole("button", {
     name: "Add First Piece to favorites",
   });
-  expect(heartOf(button)).toHaveAttribute("fill", "none");
+  expect(bookmarkOf(button)).toHaveAttribute("fill", "none");
 
   await userEvent.click(button);
 
-  expect(heartOf(button)).toHaveAttribute("fill", "currentColor");
+  expect(bookmarkOf(button)).toHaveAttribute("fill", "currentColor");
 });
 
-test("fills the heart of a favorite piece on the details page", async () => {
+test("fills the bookmark of a favorite piece on the details page", async () => {
   renderApp("/art-pieces/second-piece");
 
   const button = await screen.findByRole("button", {
@@ -369,10 +369,10 @@ test("fills the heart of a favorite piece on the details page", async () => {
   });
   await userEvent.click(button);
 
-  expect(heartOf(button)).toHaveAttribute("fill", "currentColor");
+  expect(bookmarkOf(button)).toHaveAttribute("fill", "currentColor");
 });
 
-test("fills the heart of a favorite piece on the spotlight", async () => {
+test("fills the bookmark of a favorite piece on the spotlight", async () => {
   vi.spyOn(Math, "random").mockReturnValue(0.5);
   renderApp("/");
 
@@ -381,7 +381,7 @@ test("fills the heart of a favorite piece on the spotlight", async () => {
   });
   await userEvent.click(button);
 
-  expect(heartOf(button)).toHaveAttribute("fill", "currentColor");
+  expect(bookmarkOf(button)).toHaveAttribute("fill", "currentColor");
 });
 
 test("only changes the clicked piece", async () => {
@@ -395,7 +395,7 @@ test("only changes the clicked piece", async () => {
     name: "Add Second Piece to favorites",
   });
   expect(other).toHaveAttribute("aria-pressed", "false");
-  expect(heartOf(other)).toHaveAttribute("fill", "none");
+  expect(bookmarkOf(other)).toHaveAttribute("fill", "none");
 });
 
 test("clicking the favorite button does not open the details page", async () => {
