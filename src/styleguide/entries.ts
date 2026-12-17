@@ -62,10 +62,15 @@ export const entries = {
     component: "Spotlight",
     note: "Shows one random artwork.",
   },
+  header: {
+    name: "Header",
+    component: "Header",
+    note: "The masthead and the navigation, at the top of every screen. Stays on screen while scrolling: large and centred at the top, compact after 100px (masthead left and navigation right on screens wider than 700px, both centred on phones), large again within 10px of the top. Changes without animation when reduce motion is on.",
+  },
   navigation: {
     name: "Navigation",
     component: "Navigation",
-    note: "Fixed to the bottom. Links are in the muted text color; the current page is in the text color with an amber underline. See it on the Templates and pages screens.",
+    note: "Sits in the header at the top, under the masthead, and is compact once the page is scrolled. Links are in the muted text color; the current page is in the text color with an amber underline, and Gallery stays current on a details page. See it on the Templates and pages screens.",
   },
   details: {
     name: "Art piece details",

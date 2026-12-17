@@ -18,8 +18,24 @@ function Sample({ name }: { name: string }) {
     );
   if (name === "--font-serif" || name === "--font-sans")
     return <span style={{ fontFamily: value }}>Art Gallery</span>;
-  if (name === "--font-size-small")
+  if (name.startsWith("--font-size"))
     return <span style={{ fontSize: value }}>Art Gallery</span>;
+  if (name.startsWith("--letter-spacing"))
+    return <span style={{ letterSpacing: value }}>Art Gallery</span>;
+  if (name.startsWith("--blur"))
+    return <span style={{ filter: `blur(${value})` }}>Art Gallery</span>;
+  if (name.startsWith("--saturation"))
+    return (
+      <span
+        className="styleguide-swatch"
+        style={{
+          background: "var(--color-highlight)",
+          filter: `saturate(${value})`,
+        }}
+      />
+    );
+  if (name.startsWith("--duration"))
+    return <span style={{ transitionDuration: value }}>Art Gallery</span>;
   return (
     <span style={{ display: "block", lineHeight: value }}>
       Two lines of

@@ -44,6 +44,7 @@ export default function Organisms({
           onToggleFavorite={onToggleFavorite}
         />
       </Item>
+      <Item entry={entries.header} />
       <Item entry={entries.navigation} />
       <Item entry={entries.details} />
     </>
