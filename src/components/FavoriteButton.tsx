@@ -1,4 +1,4 @@
-import { Heart } from "lucide-react";
+import { Bookmark } from "lucide-react";
 
 type FavoriteButtonProps = {
   isFavorite: boolean;
@@ -23,7 +23,10 @@ export default function FavoriteButton({
       }
       onClick={onToggle}
     >
-      <Heart aria-hidden="true" fill={isFavorite ? "currentColor" : "none"} />
+      <Bookmark
+        aria-hidden="true"
+        fill={isFavorite ? "currentColor" : "none"}
+      />
     </button>
   );
 }
