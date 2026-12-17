@@ -233,6 +233,19 @@ test.each(["/", "/art-pieces", "/nope"])(
   }
 );
 
+test("shows the header above the page content on /art-pieces", async () => {
+  renderApp("/art-pieces");
+  await screen.findByRole("heading", { name: "Second Piece" });
+
+  const header = screen.getByRole("banner");
+
+  expect(within(header).getByRole("navigation")).toBeInTheDocument();
+  expect(
+    header.compareDocumentPosition(screen.getByRole("main")) &
+      Node.DOCUMENT_POSITION_FOLLOWING
+  ).toBeTruthy();
+});
+
 test("links each art piece to its details page", async () => {
   renderApp("/art-pieces");
 
