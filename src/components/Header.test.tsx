@@ -41,6 +41,7 @@ function scrollTo(y: number) {
 
 afterEach(() => {
   scrollTo(0);
+  vi.restoreAllMocks();
 });
 
 test("stays large at 100px", () => {
@@ -77,11 +78,17 @@ test("becomes large again at 10px or less", () => {
   expect(screen.getByRole("banner")).not.toHaveClass("compact");
 });
 
-test("removes its scroll listener on unmount", () => {
+test("listens passively to scrolling and removes the same listener on unmount", () => {
+  const add = vi.spyOn(window, "addEventListener");
   const remove = vi.spyOn(window, "removeEventListener");
   const { unmount } = renderHeader();
+  const [, listener, options] = add.mock.calls.find(
+    ([type]) => type === "scroll"
+  )!;
+
+  expect(options).toEqual({ passive: true });
 
   unmount();
 
-  expect(remove).toHaveBeenCalledWith("scroll", expect.any(Function));
+  expect(remove).toHaveBeenCalledWith("scroll", listener);
 });

@@ -1,4 +1,5 @@
 import styles from "./styles.css?raw";
+import { cssRules } from "./styleguide/usage";
 
 function token(name: string) {
   return new RegExp(`${name}:\\s*([^;]+);`).exec(styles)?.[1].trim();
@@ -159,6 +160,10 @@ test("changes the header over 0.25s", () => {
 
 test("removes the header transition when reduce motion is on", () => {
   const media = mediaOf("prefers-reduced-motion: reduce");
+  const selectors = cssRules(media)
+    .filter(([, body]) => declaration(body, "transition") === "none")
+    .flatMap(([selector]) => selector.split(",").map((s) => s.trim()));
 
-  expect(media).toMatch(/\.header,\s*\.header h1 \{[^}]*transition: none;/);
+  expect(selectors).toContain(".header");
+  expect(selectors).toContain(".header h1");
 });

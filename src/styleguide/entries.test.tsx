@@ -114,7 +114,7 @@ test("shows None for empty lists, also when the component is gone", () => {
   expect(list("Old", "Used in")).toBe("None");
 });
 
-test("describes the navigation as part of the header at the top", () => {
+test("describes the navigation as the header at the top", () => {
   expect(entries.navigation.note).toMatch(/top/);
   expect(entries.navigation.note).toMatch(/compact/);
   expect(entries.navigation.note).toMatch(/Gallery/);
