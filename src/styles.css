@@ -6,9 +6,12 @@
   --color-on-highlight: #111111;
   --color-line: rgb(255 255 255 / 14%);
   --color-input-edge: rgb(255 255 255 / 45%);
+  --color-overlay: rgb(0 0 0 / 55%);
+  --color-overlay-edge: rgb(255 255 255 / 40%);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
+  --space-3: 0.75rem;
   --space-4: 1rem;
   --space-6: 1.5rem;
   --space-20: 5rem;
@@ -125,23 +128,24 @@ nav a.active {
 
 .favorite-button {
   position: absolute;
-  top: var(--space-2);
-  right: var(--space-2);
+  top: var(--space-3);
+  right: var(--space-3);
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 36px;
+  height: 36px;
   padding: 0;
   color: var(--color-text);
   cursor: pointer;
-  background: var(--color-background);
-  border: none;
+  background: var(--color-overlay);
+  border: 1px solid var(--color-overlay-edge);
   border-radius: var(--radius-round);
 }
 
 .favorite-button[aria-pressed="true"] {
   color: var(--color-on-highlight);
   background: var(--color-highlight);
+  border-color: var(--color-highlight);
 }
 
 .details img {
