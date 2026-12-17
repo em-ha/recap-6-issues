@@ -10,7 +10,7 @@ export const entries = {
   favoriteButton: {
     name: "Favorite button",
     component: "FavoriteButton",
-    note: "Marks one artwork as a favorite. It sits on the top right of the artwork, so it needs a positioned parent.",
+    note: "Marks one artwork as a favorite. A quiet bookmark: outlined on a dark circle when not saved, filled and dark on an amber circle when saved. 36px, 12px from the top right of the artwork, so it needs a positioned parent.",
   },
   artworkImage: {
     name: "Artwork image",

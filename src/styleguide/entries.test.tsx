@@ -67,7 +67,7 @@ test("shows the generated uses on each component entry", () => {
   expectOnEveryEntry("Uses", generatedUses);
 
   // a few facts that show the real files are read
-  expect(generatedUses("FavoriteButton")).toContain("heart icon");
+  expect(generatedUses("FavoriteButton")).toContain("bookmark icon");
   expect(generatedUses("ArtPieces")).toContain("Art piece preview");
   expect(generatedUses("Navigation")).toContain("--color-background");
 });
