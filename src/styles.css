@@ -23,6 +23,8 @@
   --font-size-masthead: clamp(26px, 14px + 2vw, 40px);
   --font-size-masthead-compact: 18px;
   --font-size-nav: 13px;
+  --font-size-back: 13px;
+  --font-size-date: 12px;
   --letter-spacing-masthead: 0.3em;
   --letter-spacing-nav: 0.12em;
   --line-height: 1.5;
@@ -132,6 +134,26 @@ input:focus-visible {
   outline-offset: 3px;
 }
 
+.message {
+  text-align: center;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-back);
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
 nav a {
   color: var(--color-text-muted);
   text-decoration: none;
@@ -215,15 +237,20 @@ nav a.active {
 .palette {
   display: flex;
   gap: var(--space-2);
+  justify-content: center;
   padding: 0;
   list-style: none;
 }
 
 .palette li {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-round);
   border: 1px solid var(--color-line);
+}
+
+.color-palette h3 {
+  text-align: center;
 }
 
 .comments {
@@ -239,7 +266,7 @@ nav a.active {
 .comments time {
   display: block;
   font-family: var(--font-sans);
-  font-size: var(--font-size-small);
+  font-size: var(--font-size-date);
   color: var(--color-text-muted);
 }
 
@@ -270,6 +297,7 @@ button {
 .comment-form button {
   padding: var(--space-2) var(--space-6);
   color: var(--color-on-highlight);
+  text-transform: uppercase;
   cursor: pointer;
   background: var(--color-highlight);
   border: none;

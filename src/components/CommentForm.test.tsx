@@ -48,3 +48,13 @@ test("does not submit an empty comment with Enter", async () => {
 
   expect(onSubmitComment).not.toHaveBeenCalled();
 });
+
+test("puts the label above the field", () => {
+  render(<CommentForm onSubmitComment={() => {}} />);
+  const label = screen.getByText("Comment");
+  const field = screen.getByRole("textbox", { name: "Comment" });
+
+  expect(
+    label.compareDocumentPosition(field) & Node.DOCUMENT_POSITION_FOLLOWING
+  ).toBeTruthy();
+});

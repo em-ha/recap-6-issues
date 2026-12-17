@@ -22,11 +22,19 @@ export const entries = {
   },
   formControls: {
     name: "Input and button",
-    note: "The input is filled, with a pale edge and rounded corners. The button is an amber pill, faded when disabled. Disable it while there is nothing to send.",
+    note: "The input is filled, with a pale edge and 12px corners, and its label sits above it. The button is an amber pill with dark uppercase text, faded to 35% when disabled. Disable it while there is nothing to send. Every input and button shows the amber focus outline.",
   },
   textAndLink: {
     name: "Headings, text and link",
-    note: "Text is serif and headings keep the browser's sizes. Links use the text color and turn amber on hover.",
+    note: "Text is serif and headings keep the browser's sizes. Links use the text color and turn amber on hover. Every link, button and input gets a 2px amber outline, 3px away, when reached with the keyboard.",
+  },
+  backLink: {
+    name: "Back link",
+    note: '"← Back", a quiet link at the top left of the details page, at least 40px high. The arrow is hidden from screen readers, so they hear "Back". Underlined and in the text color on hover and focus. It returns to the list the visitor came from. It is markup inside Art piece details, not its own component.',
+  },
+  message: {
+    name: "Message",
+    note: "Loading, could not load, no favorites, art piece not found and page not found: the wording stays as it is, as simple centred text. It is markup in App and Art piece details, not its own component.",
   },
   preview: {
     name: "Art piece preview",
@@ -41,11 +49,11 @@ export const entries = {
   palette: {
     name: "Color palette",
     component: "ColorPalette",
-    note: "Summarises the colors of an artwork.",
+    note: "Summarises the colors of an artwork: 36px circles with a thin edge, centred under the heading.",
   },
   comment: {
     name: "Single comment",
-    note: "The text first, then the date in a quieter style. It is markup inside Comments, not its own component.",
+    note: "The text first, then the date under it in a quieter style, with a divider between comments. It is markup inside Comments, not its own component.",
   },
   grid: {
     name: "Art pieces grid",

@@ -676,3 +676,36 @@ test("shows the color palette of the art piece on the details page", async () =>
   expect(items[0]).toHaveAccessibleName("#838665");
   expect(items[1]).toHaveAccessibleName("#718F98");
 });
+
+test.each([
+  {
+    name: "loading",
+    path: "/art-pieces",
+    text: "Loading art pieces…",
+    setup: () => vi.mocked(fetch).mockReturnValue(new Promise(() => {})),
+  },
+  {
+    name: "error",
+    path: "/art-pieces",
+    text: "Could not load the art pieces.",
+    setup: () =>
+      vi
+        .mocked(fetch)
+        .mockResolvedValue(
+          Response.json({ message: "Server error" }, { status: 500 })
+        ),
+  },
+  { name: "empty favorites", path: "/favorites", text: "No favorites yet" },
+  {
+    name: "art piece not found",
+    path: "/art-pieces/nope",
+    text: "Art piece not found",
+  },
+  { name: "page not found", path: "/nope", text: "Page not found" },
+])("styles the $name message", async ({ path, text, setup }) => {
+  setup?.();
+
+  renderApp(path);
+
+  expect(await screen.findByText(text)).toHaveClass("message");
+});

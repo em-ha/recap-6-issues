@@ -22,3 +22,11 @@ test("fills each entry with its color", () => {
     expect(item).toHaveStyle({ backgroundColor: colors[index] });
   });
 });
+
+test("marks the section as the color palette for its styles", () => {
+  render(<ColorPalette colors={["#37412E"]} />);
+
+  expect(screen.getByRole("region", { name: "Color palette" })).toHaveClass(
+    "color-palette"
+  );
+});
