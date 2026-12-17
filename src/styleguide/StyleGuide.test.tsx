@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router";
 
@@ -30,10 +30,53 @@ test("lists every token in the stylesheet with its value and a sample", () => {
   renderStyleGuide();
 
   const rows = screen.getAllByRole("row").slice(1);
-  expect(rows).toHaveLength(20);
-  const favorite = screen.getByRole("row", { name: /--color-favorite/ });
-  expect(favorite).toHaveTextContent("#d6336c");
-  expect(favorite.querySelector("td:last-child span")).toBeInTheDocument();
+  expect(rows).toHaveLength(42);
+  const highlight = screen.getByRole("row", { name: /--color-highlight/ });
+  expect(highlight).toHaveTextContent("#ff9f2e");
+  expect(highlight.querySelector("td:last-child span")).toBeInTheDocument();
+});
+
+test("lists the new tokens", () => {
+  renderStyleGuide();
+
+  for (const name of [
+    "--color-background",
+    "--color-text",
+    "--color-text-muted",
+    "--color-highlight",
+    "--color-on-highlight",
+    "--color-line",
+    "--color-input-edge",
+    "--font-serif",
+    "--font-sans",
+    "--radius-input",
+    "--radius-round",
+  ])
+    expect(screen.getByText(name, { selector: "code" })).toBeInTheDocument();
+});
+
+test("shows a sample that fits each token", () => {
+  renderStyleGuide();
+
+  for (const row of screen.getAllByRole("row").slice(1)) {
+    const name = row.querySelector("code")?.textContent;
+    const style = row
+      .querySelector("td:last-child span")
+      ?.getAttribute("style");
+
+    // the line height sample is the fallback, so only its own token may use it
+    expect(style?.includes("line-height")).toBe(name === "--line-height");
+  }
+
+  const sample = (name: string) =>
+    screen
+      .getByText(name, { selector: "code" })
+      .closest("tr")
+      ?.querySelector("td:last-child span")
+      ?.getAttribute("style");
+
+  expect(sample("--font-serif")).toContain("font-family");
+  expect(sample("--font-sans")).toContain("font-family");
 });
 
 function pageHeading(name: string) {
@@ -87,9 +130,9 @@ test("opens and closes the drawer with the menu button", async () => {
 
 test("shows what each component uses, where it is used and a usage note", () => {
   const examples = [
-    ["atoms", "Favorite button", "Marks one artwork", "heart icon"],
+    ["atoms", "Favorite button", "Marks one artwork", "bookmark icon"],
     ["molecules", "Art piece preview", "One artwork in a list", "link"],
-    ["organisms", "Art pieces grid", "Columns are added", "--space-6"],
+    ["organisms", "Art pieces grid", "Columns are added", "--space-24"],
   ];
 
   for (const [level, name, note, uses] of examples) {
@@ -157,6 +200,78 @@ test("lists the known inconsistencies", () => {
   renderStyleGuide("/styleguide/gaps");
 
   expect(screen.getAllByRole("listitem").length).toBeGreaterThan(0);
-  expect(screen.getByText(/custom focus style/)).toBeVisible();
+  expect(screen.queryByText(/The Back link has no styles/)).toBeNull();
   expect(screen.getByText(/On Spotlight, the favorite button/)).toBeVisible();
+});
+
+test("shows the Back link and the messages with their states", () => {
+  renderStyleGuide("/styleguide/atoms");
+
+  expect(screen.getByRole("link", { name: "Back" })).toHaveClass("back-link");
+  for (const text of [
+    "Loading art pieces…",
+    "Could not load the art pieces.",
+    "No favorites yet",
+    "Art piece not found",
+  ])
+    expect(screen.getByText(text)).toHaveClass("message");
+});
+
+test("shows the preview with the frame and glow, favorite and not favorite", () => {
+  renderStyleGuide("/styleguide/molecules");
+
+  const entry = screen.getByRole("heading", {
+    level: 3,
+    name: "Art piece preview",
+  }).parentElement;
+  const frames = within(entry as HTMLElement)
+    .getAllByRole("img")
+    .map((image) => image.parentElement as HTMLElement);
+
+  expect(entry).toHaveTextContent(/whole/i);
+  expect(entry).toHaveTextContent(/glow/i);
+  expect(frames).toHaveLength(2);
+  for (const frame of frames) {
+    expect(frame).toHaveClass("painting");
+    expect(frame.style.getPropertyValue("--glow-start")).not.toBe("");
+  }
+});
+
+test("shows the grid with three paintings", () => {
+  const more = ["a", "b", "c", "d"].map((slug) => ({
+    ...pieces[0],
+    slug,
+    name: `Piece ${slug}`,
+  }));
+  render(
+    <MemoryRouter initialEntries={["/styleguide/organisms"]}>
+      <Routes>
+        <Route path="/styleguide/*" element={<StyleGuide pieces={more} />} />
+      </Routes>
+    </MemoryRouter>
+  );
+
+  const entry = screen.getByRole("heading", {
+    level: 3,
+    name: "Art pieces grid",
+  }).parentElement;
+
+  expect(entry).toHaveTextContent("280px");
+  expect(within(entry as HTMLElement).getAllByRole("figure")).toHaveLength(3);
+});
+
+test("shows the artwork image whole in a list and on the details page", () => {
+  renderStyleGuide("/styleguide/atoms");
+
+  const entry = screen.getByRole("heading", {
+    level: 3,
+    name: "Artwork image",
+  }).parentElement as HTMLElement;
+  const frame = within(entry).getAllByRole("img")[0].parentElement;
+
+  expect(entry).not.toHaveTextContent(/cropped/i);
+  expect(entry).toHaveTextContent("in a list");
+  expect(entry).toHaveTextContent("on the details page");
+  expect(frame).toHaveClass("painting");
+  expect(frame?.style.getPropertyValue("--glow-start")).not.toBe("");
 });

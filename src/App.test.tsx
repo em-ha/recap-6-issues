@@ -233,6 +233,19 @@ test.each(["/", "/art-pieces", "/nope"])(
   }
 );
 
+test("shows the header above the page content on /art-pieces", async () => {
+  renderApp("/art-pieces");
+  await screen.findByRole("heading", { name: "Second Piece" });
+
+  const header = screen.getByRole("banner");
+
+  expect(within(header).getByRole("navigation")).toBeInTheDocument();
+  expect(
+    header.compareDocumentPosition(screen.getByRole("main")) &
+      Node.DOCUMENT_POSITION_FOLLOWING
+  ).toBeTruthy();
+});
+
 test("links each art piece to its details page", async () => {
   renderApp("/art-pieces");
 
@@ -344,24 +357,24 @@ test("removes the favorite after clicking the button again", async () => {
   ).toHaveAttribute("aria-pressed", "false");
 });
 
-function heartOf(button: HTMLElement) {
+function bookmarkOf(button: HTMLElement) {
   return button.querySelector("svg");
 }
 
-test("fills the heart of a favorite piece in the gallery", async () => {
+test("fills the bookmark of a favorite piece in the gallery", async () => {
   renderApp("/art-pieces");
 
   const button = await screen.findByRole("button", {
     name: "Add First Piece to favorites",
   });
-  expect(heartOf(button)).toHaveAttribute("fill", "none");
+  expect(bookmarkOf(button)).toHaveAttribute("fill", "none");
 
   await userEvent.click(button);
 
-  expect(heartOf(button)).toHaveAttribute("fill", "currentColor");
+  expect(bookmarkOf(button)).toHaveAttribute("fill", "currentColor");
 });
 
-test("fills the heart of a favorite piece on the details page", async () => {
+test("fills the bookmark of a favorite piece on the details page", async () => {
   renderApp("/art-pieces/second-piece");
 
   const button = await screen.findByRole("button", {
@@ -369,10 +382,10 @@ test("fills the heart of a favorite piece on the details page", async () => {
   });
   await userEvent.click(button);
 
-  expect(heartOf(button)).toHaveAttribute("fill", "currentColor");
+  expect(bookmarkOf(button)).toHaveAttribute("fill", "currentColor");
 });
 
-test("fills the heart of a favorite piece on the spotlight", async () => {
+test("fills the bookmark of a favorite piece on the spotlight", async () => {
   vi.spyOn(Math, "random").mockReturnValue(0.5);
   renderApp("/");
 
@@ -381,7 +394,7 @@ test("fills the heart of a favorite piece on the spotlight", async () => {
   });
   await userEvent.click(button);
 
-  expect(heartOf(button)).toHaveAttribute("fill", "currentColor");
+  expect(bookmarkOf(button)).toHaveAttribute("fill", "currentColor");
 });
 
 test("only changes the clicked piece", async () => {
@@ -395,7 +408,7 @@ test("only changes the clicked piece", async () => {
     name: "Add Second Piece to favorites",
   });
   expect(other).toHaveAttribute("aria-pressed", "false");
-  expect(heartOf(other)).toHaveAttribute("fill", "none");
+  expect(bookmarkOf(other)).toHaveAttribute("fill", "none");
 });
 
 test("clicking the favorite button does not open the details page", async () => {
@@ -662,4 +675,37 @@ test("shows the color palette of the art piece on the details page", async () =>
   expect(items).toHaveLength(2);
   expect(items[0]).toHaveAccessibleName("#838665");
   expect(items[1]).toHaveAccessibleName("#718F98");
+});
+
+test.each([
+  {
+    name: "loading",
+    path: "/art-pieces",
+    text: "Loading art pieces…",
+    setup: () => vi.mocked(fetch).mockReturnValue(new Promise(() => {})),
+  },
+  {
+    name: "error",
+    path: "/art-pieces",
+    text: "Could not load the art pieces.",
+    setup: () =>
+      vi
+        .mocked(fetch)
+        .mockResolvedValue(
+          Response.json({ message: "Server error" }, { status: 500 })
+        ),
+  },
+  { name: "empty favorites", path: "/favorites", text: "No favorites yet" },
+  {
+    name: "art piece not found",
+    path: "/art-pieces/nope",
+    text: "Art piece not found",
+  },
+  { name: "page not found", path: "/nope", text: "Page not found" },
+])("styles the $name message", async ({ path, text, setup }) => {
+  setup?.();
+
+  renderApp(path);
+
+  expect(await screen.findByText(text)).toHaveClass("message");
 });

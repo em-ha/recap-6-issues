@@ -67,9 +67,9 @@ test("shows the generated uses on each component entry", () => {
   expectOnEveryEntry("Uses", generatedUses);
 
   // a few facts that show the real files are read
-  expect(generatedUses("FavoriteButton")).toContain("heart icon");
+  expect(generatedUses("FavoriteButton")).toContain("bookmark icon");
   expect(generatedUses("ArtPieces")).toContain("Art piece preview");
-  expect(generatedUses("Navigation")).toContain("--color-ink");
+  expect(generatedUses("Navigation")).toContain("--color-highlight");
 });
 
 test("shows the generated used in on each component entry", () => {
@@ -112,4 +112,21 @@ test("shows None for empty lists, also when the component is gone", () => {
 
   expect(list("Old", "Uses")).toBe("None");
   expect(list("Old", "Used in")).toBe("None");
+});
+
+test("describes the navigation as the header at the top", () => {
+  expect(entries.navigation.note).toMatch(/top/);
+  expect(entries.navigation.note).toMatch(/compact/);
+  expect(entries.navigation.note).toMatch(/Gallery/);
+  expect(entries.navigation.note).not.toMatch(/bottom/);
+  expect(entries.header.note).toMatch(/compact/);
+});
+
+test("describes the shared template with the header at the top", () => {
+  renderLevel("pages");
+
+  expect(
+    screen.getByText(/header with the navigation at the top/)
+  ).toBeVisible();
+  expect(screen.queryByText(/bottom navigation/)).not.toBeInTheDocument();
 });

@@ -4,7 +4,7 @@ import useSWR from "swr";
 
 import ArtPieceDetails from "./components/ArtPieceDetails";
 import ArtPieces from "./components/ArtPieces";
-import Navigation from "./components/Navigation";
+import Header from "./components/Header";
 import Spotlight from "./components/Spotlight";
 import { fetcher } from "./fetcher";
 import type { ArtPiece, ArtPieceInfo } from "./types";
@@ -59,14 +59,15 @@ export default function App() {
   }
 
   function renderWithPieces(render: (pieces: ArtPiece[]) => ReactNode) {
-    if (isLoading) return <p>Loading art pieces…</p>;
-    if (error) return <p>Could not load the art pieces.</p>;
+    if (isLoading) return <p className="message">Loading art pieces…</p>;
+    if (error) return <p className="message">Could not load the art pieces.</p>;
     return render(pieces);
   }
 
   function renderFavorites(pieces: ArtPiece[]) {
     const favorites = pieces.filter((piece) => isFavorite(piece.slug));
-    if (favorites.length === 0) return <p>No favorites yet</p>;
+    if (favorites.length === 0)
+      return <p className="message">No favorites yet</p>;
 
     return (
       <ArtPieces
@@ -94,45 +95,49 @@ export default function App() {
   }
 
   return (
-    <main>
-      <h1>Art Gallery</h1>
-      <Navigation />
-      <Routes>
-        <Route
-          path="/"
-          element={renderWithPieces((p) => (
-            <Spotlight
-              pieces={p}
-              isFavorite={isFavorite}
-              onToggleFavorite={toggleFavorite}
-            />
-          ))}
-        />
-        <Route
-          path="/art-pieces"
-          element={renderWithPieces((p) => (
-            <ArtPieces
-              pieces={p}
-              isFavorite={isFavorite}
-              onToggleFavorite={toggleFavorite}
-            />
-          ))}
-        />
-        <Route
-          path="/art-pieces/:slug"
-          element={renderWithPieces((p) => (
-            <ArtPieceDetails
-              pieces={p}
-              isFavorite={isFavorite}
-              onToggleFavorite={toggleFavorite}
-              comments={getComments}
-              onAddComment={addComment}
-            />
-          ))}
-        />
-        <Route path="/favorites" element={renderWithPieces(renderFavorites)} />
-        <Route path="*" element={<p>Page not found</p>} />
-      </Routes>
-    </main>
+    <>
+      <Header />
+      <main>
+        <Routes>
+          <Route
+            path="/"
+            element={renderWithPieces((p) => (
+              <Spotlight
+                pieces={p}
+                isFavorite={isFavorite}
+                onToggleFavorite={toggleFavorite}
+              />
+            ))}
+          />
+          <Route
+            path="/art-pieces"
+            element={renderWithPieces((p) => (
+              <ArtPieces
+                pieces={p}
+                isFavorite={isFavorite}
+                onToggleFavorite={toggleFavorite}
+              />
+            ))}
+          />
+          <Route
+            path="/art-pieces/:slug"
+            element={renderWithPieces((p) => (
+              <ArtPieceDetails
+                pieces={p}
+                isFavorite={isFavorite}
+                onToggleFavorite={toggleFavorite}
+                comments={getComments}
+                onAddComment={addComment}
+              />
+            ))}
+          />
+          <Route
+            path="/favorites"
+            element={renderWithPieces(renderFavorites)}
+          />
+          <Route path="*" element={<p className="message">Page not found</p>} />
+        </Routes>
+      </main>
+    </>
   );
 }

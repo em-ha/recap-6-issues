@@ -1,3 +1,6 @@
+import type { CSSProperties } from "react";
+import { Link } from "react-router";
+
 import FavoriteButton from "../../components/FavoriteButton";
 import type { ArtPiece } from "../../types";
 import { entries } from "../entries";
@@ -23,12 +26,20 @@ export default function Atoms({ piece }: { piece: ArtPiece }) {
         ))}
       </Item>
       <Item entry={entries.artworkImage}>
-        <State label="cropped">
-          <figure className="art-piece">
+        <State label="in a list">
+          <div
+            className="painting"
+            style={
+              {
+                "--glow-start": piece.colors[0],
+                "--glow-end": piece.colors[1] ?? piece.colors[0],
+              } as CSSProperties
+            }
+          >
             <img src={piece.imageSource} alt={piece.name} />
-          </figure>
+          </div>
         </State>
-        <State label="whole">
+        <State label="on the details page">
           <div className="details">
             <img src={piece.imageSource} alt={piece.name} />
           </div>
@@ -54,6 +65,23 @@ export default function Atoms({ piece }: { piece: ArtPiece }) {
             Add comment
           </button>
         </State>
+      </Item>
+      <Item entry={entries.backLink}>
+        <Link className="back-link" to="/styleguide/atoms">
+          <span aria-hidden="true">←</span>&nbsp;Back
+        </Link>
+      </Item>
+      <Item entry={entries.message}>
+        {[
+          ["loading", "Loading art pieces…"],
+          ["could not load", "Could not load the art pieces."],
+          ["empty", "No favorites yet"],
+          ["not found", "Art piece not found"],
+        ].map(([state, text]) => (
+          <State key={state} label={state}>
+            <p className="message">{text}</p>
+          </State>
+        ))}
       </Item>
       <Item entry={entries.textAndLink}>
         <h2>Heading level 2</h2>

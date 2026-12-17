@@ -63,3 +63,9 @@ test("highlights Favorites on /favorites", () => {
 
   expect(screen.getByRole("link", { name: "Favorites" })).toHaveClass("active");
 });
+
+test("highlights Gallery on a details page", () => {
+  renderNavigation("/art-pieces/first-piece");
+
+  expect(screen.getByRole("link", { name: "Gallery" })).toHaveClass("active");
+});

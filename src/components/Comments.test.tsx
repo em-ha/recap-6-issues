@@ -44,3 +44,14 @@ test("shows the date and time of each comment", () => {
     comments[1].date
   );
 });
+
+test("puts the date after the text of each comment", () => {
+  render(<Comments comments={comments} />);
+
+  const items = screen.getAllByRole("listitem");
+
+  items.forEach((item, index) => {
+    expect(item.firstChild?.textContent).toBe(comments[index].text);
+    expect(item.lastChild).toBe(item.querySelector("time"));
+  });
+});
