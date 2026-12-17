@@ -34,6 +34,15 @@ function Sample({ name }: { name: string }) {
         }}
       />
     );
+  if (name.startsWith("--shadow"))
+    return <span className="styleguide-swatch" style={{ boxShadow: value }} />;
+  if (name.startsWith("--glow"))
+    return (
+      <span
+        className="styleguide-swatch"
+        style={{ background: "var(--color-highlight)", opacity: value }}
+      />
+    );
   if (name.startsWith("--duration"))
     return <span style={{ transitionDuration: value }}>Art Gallery</span>;
   return (

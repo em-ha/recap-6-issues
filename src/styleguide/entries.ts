@@ -14,7 +14,7 @@ export const entries = {
   },
   artworkImage: {
     name: "Artwork image",
-    note: "Cropped to fill in lists, shown whole on the details page. The image's alt text is the artwork's name.",
+    note: "Shown whole on the details page, and whole in lists too: its own proportions, up to 360px high, with a soft shadow and no frame. The image's alt text is the artwork's name.",
   },
   swatch: {
     name: "Color swatch",
@@ -39,7 +39,7 @@ export const entries = {
   preview: {
     name: "Art piece preview",
     component: "ArtPiecePreview",
-    note: "One artwork in a list. Image and title open the details page.",
+    note: "One artwork in a list. The painting is shown whole inside a frame that hugs it, with a soft shadow and a glow in the artwork's first two colors behind it. The bookmark sits on the painting's top right corner, whatever its shape. The title, in italic, and the artist are centred below. The title opens the details page, and so does a click on the painting. The card lifts 6px on hover and the title turns amber, but nothing moves when reduce motion is on.",
   },
   commentForm: {
     name: "Comment form",
@@ -58,7 +58,7 @@ export const entries = {
   grid: {
     name: "Art pieces grid",
     component: "ArtPieces",
-    note: "Columns are added as the screen gets wider.",
+    note: "Columns are added as the screen gets wider: at least 280px each, 64px apart, with 96px between rows. Paintings in a row line up at the bottom. One column on screens up to 700px wide. Used on Gallery and Favorites.",
   },
   comments: {
     name: "Comments",

@@ -1,5 +1,5 @@
 const gaps = [
-  "Component sizes (such as 14rem and 36px) and border widths are not tokens.",
+  "Component sizes (such as 280px and 36px) and border widths are not tokens.",
   "There are no screen-size breakpoints.",
   "On Spotlight, the favorite button sits at the edge of the column, away from a narrower artwork.",
 ];
