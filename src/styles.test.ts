@@ -258,3 +258,138 @@ test("never removes the focus outline", () => {
 test("centres the messages", () => {
   expect(declaration(ruleOf(".message"), "text-align")).toBe("center");
 });
+
+test("shows list paintings whole, up to 360px high", () => {
+  const rule = ruleOf(".painting img");
+
+  expect(declaration(rule, "width")).toBe("auto");
+  expect(declaration(rule, "height")).toBe("auto");
+  expect(declaration(rule, "max-width")).toBe("100%");
+  expect(declaration(rule, "max-height")).toBe("360px");
+  expect(rule).not.toMatch(/object-fit:\s*cover/);
+  expect(rule).not.toMatch(/border-radius/);
+});
+
+test("defines the glow and shadow tokens of the spec", () => {
+  expect(token("--glow-opacity")).toBe("0.3");
+  expect(token("--blur-glow")).toBe("60px");
+  expect(token("--shadow-painting")).toBe("0 30px 70px -20px rgb(0 0 0 / 80%)");
+});
+
+test("gives the painting a soft shadow and no frame or outline", () => {
+  const rule = ruleOf(".painting img");
+
+  expect(declaration(rule, "box-shadow")).toBe("var(--shadow-painting)");
+  expect(rule).not.toMatch(/border|outline/);
+});
+
+test("adds a blurred glow behind the painting", () => {
+  const rule = ruleOf(".painting::before");
+
+  expect(declaration(rule, "background-image")).toBe(
+    "linear-gradient(135deg, var(--glow-start), var(--glow-end))"
+  );
+  expect(declaration(rule, "filter")).toBe("blur(var(--blur-glow))");
+  expect(declaration(rule, "opacity")).toBe("var(--glow-opacity)");
+  expect(declaration(rule, "z-index")).toBe("-1");
+});
+
+test("lays the list out in columns of at least 280px", () => {
+  expect(declaration(ruleOf(".art-list"), "grid-template-columns")).toBe(
+    "repeat(auto-fill, minmax(280px, 1fr))"
+  );
+});
+
+test("spaces rows 96px and columns 64px apart", () => {
+  const rule = ruleOf(".art-list");
+
+  expect(token("--space-24")).toBe("6rem");
+  expect(token("--space-16")).toBe("4rem");
+  expect(declaration(rule, "row-gap")).toBe("var(--space-24)");
+  expect(declaration(rule, "column-gap")).toBe("var(--space-16)");
+});
+
+test("aligns the rows at the bottom", () => {
+  expect(declaration(ruleOf(".art-list"), "align-items")).toBe("end");
+});
+
+test("shows one column on a phone", () => {
+  const rule = ruleIn(mediaOf("max-width: 700px"), ".art-list");
+
+  expect(declaration(rule, "grid-template-columns")).toBe("1fr");
+});
+
+test("centres the title in serif italic, 24px", () => {
+  const rule = ruleOf(".art-piece h2");
+
+  expect(token("--font-size-title-list")).toBe("24px");
+  expect(declaration(rule, "font-size")).toBe("var(--font-size-title-list)");
+  expect(declaration(rule, "font-style")).toBe("italic");
+  expect(declaration(rule, "font-weight")).toBe("inherit");
+  expect(declaration(ruleOf(".art-piece figcaption"), "text-align")).toBe(
+    "center"
+  );
+});
+
+test("centres the artist in small uppercase muted sans", () => {
+  const rule = ruleOf(".art-piece p");
+
+  expect(token("--font-size-artist")).toBe("13px");
+  expect(token("--letter-spacing-artist")).toBe("0.18em");
+  expect(declaration(rule, "font-family")).toBe("var(--font-sans)");
+  expect(declaration(rule, "font-size")).toBe("var(--font-size-artist)");
+  expect(declaration(rule, "letter-spacing")).toBe(
+    "var(--letter-spacing-artist)"
+  );
+  expect(declaration(rule, "text-transform")).toBe("uppercase");
+  expect(declaration(rule, "color")).toBe("var(--color-text-muted)");
+});
+
+test("makes the frame hug the painting", () => {
+  const rule = ruleOf(".painting");
+
+  expect(declaration(rule, "position")).toBe("relative");
+  expect(declaration(rule, "width")).toBe("fit-content");
+  expect(declaration(rule, "max-width")).toBe("100%");
+  expect(declaration(rule, "margin")).toBe("0 auto");
+});
+
+test("lifts a painting 6px over 0.4s on hover", () => {
+  expect(token("--duration-lift")).toBe("0.4s");
+  expect(declaration(ruleOf(".art-piece"), "transition")).toBe(
+    "transform var(--duration-lift) ease"
+  );
+  expect(declaration(ruleOf(".art-piece:hover"), "transform")).toBe(
+    "translateY(-6px)"
+  );
+});
+
+test("keeps paintings still when reduce motion is on", () => {
+  const media = mediaOf("prefers-reduced-motion: reduce");
+  const rule = ruleIn(media, ".art-piece,\n  .art-piece:hover");
+
+  expect(declaration(rule, "transition")).toBe("none");
+  expect(declaration(rule, "transform")).toBe("none");
+});
+
+test("turns the title amber on hover", () => {
+  expect(declaration(ruleOf(".art-piece-link"), "color")).toBe(
+    "var(--color-text)"
+  );
+  expect(declaration(ruleOf(".art-piece-link:hover"), "color")).toBe(
+    "var(--color-highlight)"
+  );
+});
+
+test("makes the whole card clickable and keeps the bookmark above it", () => {
+  const stretch = ruleOf(".art-piece-link::after");
+
+  expect(declaration(stretch, "position")).toBe("absolute");
+  expect(declaration(stretch, "inset")).toBe("0");
+  expect(declaration(ruleOf(".painting .favorite-button"), "z-index")).toBe(
+    "1"
+  );
+  // a stacking context on the frame would put the bookmark under the overlay
+  expect(declaration(ruleOf(".art-piece"), "isolation")).toBe("isolate");
+  expect(ruleOf(".painting")).not.toMatch(/isolation|z-index|transform/);
+});
