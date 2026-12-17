@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router";
 
@@ -30,7 +30,7 @@ test("lists every token in the stylesheet with its value and a sample", () => {
   renderStyleGuide();
 
   const rows = screen.getAllByRole("row").slice(1);
-  expect(rows).toHaveLength(33);
+  expect(rows).toHaveLength(42);
   const highlight = screen.getByRole("row", { name: /--color-highlight/ });
   expect(highlight).toHaveTextContent("#ff9f2e");
   expect(highlight.querySelector("td:last-child span")).toBeInTheDocument();
@@ -132,7 +132,7 @@ test("shows what each component uses, where it is used and a usage note", () => 
   const examples = [
     ["atoms", "Favorite button", "Marks one artwork", "bookmark icon"],
     ["molecules", "Art piece preview", "One artwork in a list", "link"],
-    ["organisms", "Art pieces grid", "Columns are added", "--space-6"],
+    ["organisms", "Art pieces grid", "Columns are added", "--space-24"],
   ];
 
   for (const [level, name, note, uses] of examples) {
@@ -215,4 +215,47 @@ test("shows the Back link and the messages with their states", () => {
     "Art piece not found",
   ])
     expect(screen.getByText(text)).toHaveClass("message");
+});
+
+test("shows the preview with the frame and glow, favorite and not favorite", () => {
+  renderStyleGuide("/styleguide/molecules");
+
+  const entry = screen.getByRole("heading", {
+    level: 3,
+    name: "Art piece preview",
+  }).parentElement;
+  const frames = within(entry as HTMLElement)
+    .getAllByRole("img")
+    .map((image) => image.parentElement as HTMLElement);
+
+  expect(entry).toHaveTextContent(/whole/i);
+  expect(entry).toHaveTextContent(/glow/i);
+  expect(frames).toHaveLength(2);
+  for (const frame of frames) {
+    expect(frame).toHaveClass("painting");
+    expect(frame.style.getPropertyValue("--glow-start")).not.toBe("");
+  }
+});
+
+test("shows the grid with three paintings", () => {
+  const more = ["a", "b", "c", "d"].map((slug) => ({
+    ...pieces[0],
+    slug,
+    name: `Piece ${slug}`,
+  }));
+  render(
+    <MemoryRouter initialEntries={["/styleguide/organisms"]}>
+      <Routes>
+        <Route path="/styleguide/*" element={<StyleGuide pieces={more} />} />
+      </Routes>
+    </MemoryRouter>
+  );
+
+  const entry = screen.getByRole("heading", {
+    level: 3,
+    name: "Art pieces grid",
+  }).parentElement;
+
+  expect(entry).toHaveTextContent("280px");
+  expect(within(entry as HTMLElement).getAllByRole("figure")).toHaveLength(3);
 });
