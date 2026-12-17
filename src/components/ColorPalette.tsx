@@ -4,7 +4,7 @@ type ColorPaletteProps = {
 
 export default function ColorPalette({ colors }: ColorPaletteProps) {
   return (
-    <section aria-labelledby="color-palette-heading">
+    <section className="color-palette" aria-labelledby="color-palette-heading">
       <h3 id="color-palette-heading">Color palette</h3>
       <ul className="palette">
         {colors.map((color) => (

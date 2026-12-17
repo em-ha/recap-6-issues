@@ -676,3 +676,33 @@ test("shows the color palette of the art piece on the details page", async () =>
   expect(items[0]).toHaveAccessibleName("#838665");
   expect(items[1]).toHaveAccessibleName("#718F98");
 });
+
+test("styles the loading, error, empty and not found messages", async () => {
+  vi.mocked(fetch).mockReturnValue(new Promise(() => {}));
+  const loading = renderApp("/art-pieces");
+  expect(screen.getByText("Loading art pieces…")).toHaveClass("message");
+  loading.unmount();
+
+  vi.mocked(fetch).mockResolvedValue(
+    Response.json({ message: "Server error" }, { status: 500 })
+  );
+  const failed = renderApp("/art-pieces");
+  expect(await screen.findByText("Could not load the art pieces.")).toHaveClass(
+    "message"
+  );
+  failed.unmount();
+
+  vi.mocked(fetch).mockImplementation(async () => Response.json(artPieces));
+  const empty = renderApp("/favorites");
+  expect(await screen.findByText("No favorites yet")).toHaveClass("message");
+  empty.unmount();
+
+  const unknownPiece = renderApp("/art-pieces/nope");
+  expect(await screen.findByText("Art piece not found")).toHaveClass("message");
+  unknownPiece.unmount();
+
+  await act(async () => {
+    renderApp("/nope");
+  });
+  expect(screen.getByText("Page not found")).toHaveClass("message");
+});

@@ -30,7 +30,7 @@ test("lists every token in the stylesheet with its value and a sample", () => {
   renderStyleGuide();
 
   const rows = screen.getAllByRole("row").slice(1);
-  expect(rows).toHaveLength(31);
+  expect(rows).toHaveLength(33);
   const highlight = screen.getByRole("row", { name: /--color-highlight/ });
   expect(highlight).toHaveTextContent("#ff9f2e");
   expect(highlight.querySelector("td:last-child span")).toBeInTheDocument();
@@ -200,6 +200,19 @@ test("lists the known inconsistencies", () => {
   renderStyleGuide("/styleguide/gaps");
 
   expect(screen.getAllByRole("listitem").length).toBeGreaterThan(0);
-  expect(screen.getByText(/The Back link has no styles/)).toBeVisible();
+  expect(screen.queryByText(/The Back link has no styles/)).toBeNull();
   expect(screen.getByText(/On Spotlight, the favorite button/)).toBeVisible();
+});
+
+test("shows the Back link and the messages with their states", () => {
+  renderStyleGuide("/styleguide/atoms");
+
+  expect(screen.getByRole("link", { name: "Back" })).toHaveClass("back-link");
+  for (const text of [
+    "Loading art pieces…",
+    "Could not load the art pieces.",
+    "No favorites yet",
+    "Art piece not found",
+  ])
+    expect(screen.getByText(text)).toHaveClass("message");
 });

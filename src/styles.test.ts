@@ -167,3 +167,94 @@ test("removes the header transition when reduce motion is on", () => {
   expect(selectors).toContain(".header");
   expect(selectors).toContain(".header h1");
 });
+
+test("styles the comment input as filled with an edge and 12px corners", () => {
+  const rule = ruleOf("input");
+
+  expect(declaration(rule, "background")).toBe("var(--color-line)");
+  expect(declaration(rule, "border")).toBe("1px solid var(--color-input-edge)");
+  expect(declaration(rule, "border-radius")).toBe("var(--radius-input)");
+  expect(token("--radius-input")).toBe("12px");
+});
+
+test("makes the comment button an amber pill with dark uppercase text", () => {
+  const rule = ruleOf(".comment-form button");
+
+  expect(declaration(rule, "background")).toBe("var(--color-highlight)");
+  expect(declaration(rule, "color")).toBe("var(--color-on-highlight)");
+  expect(declaration(rule, "border-radius")).toBe("var(--radius-round)");
+  expect(declaration(rule, "text-transform")).toBe("uppercase");
+});
+
+test("fades the disabled comment button to 35%", () => {
+  expect(declaration(ruleOf(".comment-form button:disabled"), "opacity")).toBe(
+    "0.35"
+  );
+});
+
+test("styles the Back link as a quiet 40px link", () => {
+  const rule = ruleOf(".back-link");
+
+  expect(token("--font-size-back")).toBe("13px");
+  expect(declaration(rule, "font-family")).toBe("var(--font-sans)");
+  expect(declaration(rule, "font-size")).toBe("var(--font-size-back)");
+  expect(declaration(rule, "color")).toBe("var(--color-text-muted)");
+  expect(declaration(rule, "text-decoration")).toBe("none");
+  expect(declaration(rule, "min-height")).toBe("40px");
+});
+
+test("underlines the Back link in the text colour on hover and focus", () => {
+  const rule = ruleOf(".back-link:hover,\n.back-link:focus-visible");
+
+  expect(declaration(rule, "color")).toBe("var(--color-text)");
+  expect(declaration(rule, "text-decoration")).toBe("underline");
+});
+
+test("separates comments with dividers", () => {
+  expect(declaration(ruleOf(".comments li"), "border-bottom")).toBe(
+    "1px solid var(--color-line)"
+  );
+});
+
+test("shows the comment date under the text in small muted sans", () => {
+  const rule = ruleOf(".comments time");
+
+  expect(token("--font-size-date")).toBe("12px");
+  expect(declaration(rule, "display")).toBe("block");
+  expect(declaration(rule, "font-family")).toBe("var(--font-sans)");
+  expect(declaration(rule, "font-size")).toBe("var(--font-size-date)");
+  expect(declaration(rule, "color")).toBe("var(--color-text-muted)");
+});
+
+test("makes swatches 36px circles with a thin edge", () => {
+  const rule = ruleOf(".palette li");
+
+  expect(declaration(rule, "width")).toBe("36px");
+  expect(declaration(rule, "height")).toBe("36px");
+  expect(declaration(rule, "border-radius")).toBe("var(--radius-round)");
+  expect(declaration(rule, "border")).toBe("1px solid var(--color-line)");
+});
+
+test("centres the palette and its heading", () => {
+  expect(declaration(ruleOf(".palette"), "justify-content")).toBe("center");
+  expect(declaration(ruleOf(".color-palette h3"), "text-align")).toBe("center");
+});
+
+test("shows a 2px amber outline 3px away on focus", () => {
+  const focus = ruleOf(
+    "a:focus-visible,\nbutton:focus-visible,\ninput:focus-visible"
+  );
+
+  expect(declaration(focus, "outline")).toBe(
+    "2px solid var(--color-highlight)"
+  );
+  expect(declaration(focus, "outline-offset")).toBe("3px");
+});
+
+test("never removes the focus outline", () => {
+  expect(styles).not.toMatch(/outline(-style|-width)?:\s*(none|0)\b/);
+});
+
+test("centres the messages", () => {
+  expect(declaration(ruleOf(".message"), "text-align")).toBe("center");
+});

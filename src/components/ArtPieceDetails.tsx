@@ -27,24 +27,30 @@ export default function ArtPieceDetails({
   const { from = "/art-pieces" } = (location.state ?? {}) as { from?: string };
   const piece = pieces.find((p) => p.slug === slug);
 
-  if (!piece) return <p>Art piece not found</p>;
+  if (!piece) return <p className="message">Art piece not found</p>;
 
   return (
-    <article className="details">
-      <img src={piece.imageSource} alt={piece.name} />
-      <FavoriteButton
-        isFavorite={isFavorite(piece.slug)}
-        onToggle={() => onToggleFavorite(piece.slug)}
-        pieceName={piece.name}
-      />
-      <h2>{piece.name}</h2>
-      <p>{piece.artist}</p>
-      <p>{piece.year}</p>
-      <p>{piece.genre}</p>
-      <ColorPalette colors={piece.colors} />
-      <Link to={from}>Back</Link>
-      <Comments comments={comments(piece.slug)} />
-      <CommentForm onSubmitComment={(text) => onAddComment(piece.slug, text)} />
-    </article>
+    <>
+      <Link className="back-link" to={from}>
+        <span aria-hidden="true">←</span>&nbsp;Back
+      </Link>
+      <article className="details">
+        <img src={piece.imageSource} alt={piece.name} />
+        <FavoriteButton
+          isFavorite={isFavorite(piece.slug)}
+          onToggle={() => onToggleFavorite(piece.slug)}
+          pieceName={piece.name}
+        />
+        <h2>{piece.name}</h2>
+        <p>{piece.artist}</p>
+        <p>{piece.year}</p>
+        <p>{piece.genre}</p>
+        <ColorPalette colors={piece.colors} />
+        <Comments comments={comments(piece.slug)} />
+        <CommentForm
+          onSubmitComment={(text) => onAddComment(piece.slug, text)}
+        />
+      </article>
+    </>
   );
 }

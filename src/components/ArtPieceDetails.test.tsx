@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router";
 
 import type { ArtPiece } from "../types";
@@ -77,4 +78,43 @@ test("shows a back link", () => {
     "href",
     "/art-pieces"
   );
+});
+
+test("hides the arrow of the back link from screen readers", () => {
+  renderDetails();
+
+  const link = screen.getByRole("link", { name: "Back" });
+  expect(link).toHaveTextContent("← Back");
+  expect(link.querySelector("[aria-hidden='true']")).toHaveTextContent("←");
+});
+
+test("shows the back link before the artwork", () => {
+  renderDetails();
+
+  const link = screen.getByRole("link", { name: "Back" });
+  const article = screen.getByRole("article");
+
+  expect(article).not.toContainElement(link);
+  expect(
+    link.compareDocumentPosition(article) & Node.DOCUMENT_POSITION_FOLLOWING
+  ).toBeTruthy();
+});
+
+test("reaches the back link, the field and the button with the keyboard", async () => {
+  const user = userEvent.setup();
+  renderDetails();
+
+  await user.tab();
+  expect(screen.getByRole("link", { name: "Back" })).toHaveFocus();
+
+  await user.tab();
+  expect(screen.getByRole("button", { name: /favorites/ })).toHaveFocus();
+
+  await user.tab();
+  const field = screen.getByRole("textbox", { name: "Comment" });
+  expect(field).toHaveFocus();
+
+  await user.type(field, "Lovely");
+  await user.tab();
+  expect(screen.getByRole("button", { name: "Add comment" })).toHaveFocus();
 });

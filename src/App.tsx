@@ -59,14 +59,15 @@ export default function App() {
   }
 
   function renderWithPieces(render: (pieces: ArtPiece[]) => ReactNode) {
-    if (isLoading) return <p>Loading art pieces…</p>;
-    if (error) return <p>Could not load the art pieces.</p>;
+    if (isLoading) return <p className="message">Loading art pieces…</p>;
+    if (error) return <p className="message">Could not load the art pieces.</p>;
     return render(pieces);
   }
 
   function renderFavorites(pieces: ArtPiece[]) {
     const favorites = pieces.filter((piece) => isFavorite(piece.slug));
-    if (favorites.length === 0) return <p>No favorites yet</p>;
+    if (favorites.length === 0)
+      return <p className="message">No favorites yet</p>;
 
     return (
       <ArtPieces
@@ -134,7 +135,7 @@ export default function App() {
             path="/favorites"
             element={renderWithPieces(renderFavorites)}
           />
-          <Route path="*" element={<p>Page not found</p>} />
+          <Route path="*" element={<p className="message">Page not found</p>} />
         </Routes>
       </main>
     </>
