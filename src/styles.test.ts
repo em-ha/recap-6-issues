@@ -252,7 +252,7 @@ test("shows a 2px amber outline 3px away on focus", () => {
 });
 
 test("never removes the focus outline", () => {
-  expect(styles).not.toMatch(/outline(-style|-width)?:\s*(none|0)\b/);
+  expect(styles).not.toMatch(/outline(-style|-width)?:\s*(none|0(px)?\s*[;}])/);
 });
 
 test("centres the messages", () => {

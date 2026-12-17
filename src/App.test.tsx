@@ -677,32 +677,35 @@ test("shows the color palette of the art piece on the details page", async () =>
   expect(items[1]).toHaveAccessibleName("#718F98");
 });
 
-test("styles the loading, error, empty and not found messages", async () => {
-  vi.mocked(fetch).mockReturnValue(new Promise(() => {}));
-  const loading = renderApp("/art-pieces");
-  expect(screen.getByText("Loading art pieces…")).toHaveClass("message");
-  loading.unmount();
+test.each([
+  {
+    name: "loading",
+    path: "/art-pieces",
+    text: "Loading art pieces…",
+    setup: () => vi.mocked(fetch).mockReturnValue(new Promise(() => {})),
+  },
+  {
+    name: "error",
+    path: "/art-pieces",
+    text: "Could not load the art pieces.",
+    setup: () =>
+      vi
+        .mocked(fetch)
+        .mockResolvedValue(
+          Response.json({ message: "Server error" }, { status: 500 })
+        ),
+  },
+  { name: "empty favorites", path: "/favorites", text: "No favorites yet" },
+  {
+    name: "art piece not found",
+    path: "/art-pieces/nope",
+    text: "Art piece not found",
+  },
+  { name: "page not found", path: "/nope", text: "Page not found" },
+])("styles the $name message", async ({ path, text, setup }) => {
+  setup?.();
 
-  vi.mocked(fetch).mockResolvedValue(
-    Response.json({ message: "Server error" }, { status: 500 })
-  );
-  const failed = renderApp("/art-pieces");
-  expect(await screen.findByText("Could not load the art pieces.")).toHaveClass(
-    "message"
-  );
-  failed.unmount();
+  renderApp(path);
 
-  vi.mocked(fetch).mockImplementation(async () => Response.json(artPieces));
-  const empty = renderApp("/favorites");
-  expect(await screen.findByText("No favorites yet")).toHaveClass("message");
-  empty.unmount();
-
-  const unknownPiece = renderApp("/art-pieces/nope");
-  expect(await screen.findByText("Art piece not found")).toHaveClass("message");
-  unknownPiece.unmount();
-
-  await act(async () => {
-    renderApp("/nope");
-  });
-  expect(screen.getByText("Page not found")).toHaveClass("message");
+  expect(await screen.findByText(text)).toHaveClass("message");
 });
