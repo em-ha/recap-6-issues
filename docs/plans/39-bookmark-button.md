@@ -24,11 +24,11 @@ In this order.
 
 `rawValues.test.ts` rejects raw colours and raw `top`/`right` values, so the spec's values need tokens:
 
-| Token | Value | Job |
-| --- | --- | --- |
-| `--space-3` | `0.75rem` | 12px offset of the bookmark from the corner |
-| `--color-overlay` | `rgb(0 0 0 / 55%)` | quiet fill of the unsaved bookmark over a painting |
-| `--color-overlay-edge` | `rgb(255 255 255 / 40%)` | edge of the unsaved bookmark |
+| Token                  | Value                    | Job                                                |
+| ---------------------- | ------------------------ | -------------------------------------------------- |
+| `--space-3`            | `0.75rem`                | 12px offset of the bookmark from the corner        |
+| `--color-overlay`      | `rgb(0 0 0 / 55%)`       | quiet fill of the unsaved bookmark over a painting |
+| `--color-overlay-edge` | `rgb(255 255 255 / 40%)` | edge of the unsaved bookmark                       |
 
 The 36px size stays a literal (width/height are not checked and sizes are a known gap in `Gaps.tsx`).
 
