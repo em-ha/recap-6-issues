@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Link } from "react-router";
 
 import FavoriteButton from "../../components/FavoriteButton";
@@ -25,12 +26,20 @@ export default function Atoms({ piece }: { piece: ArtPiece }) {
         ))}
       </Item>
       <Item entry={entries.artworkImage}>
-        <State label="cropped">
-          <figure className="art-piece">
+        <State label="in a list">
+          <div
+            className="painting"
+            style={
+              {
+                "--glow-start": piece.colors[0],
+                "--glow-end": piece.colors[1] ?? piece.colors[0],
+              } as CSSProperties
+            }
+          >
             <img src={piece.imageSource} alt={piece.name} />
-          </figure>
+          </div>
         </State>
-        <State label="whole">
+        <State label="on the details page">
           <div className="details">
             <img src={piece.imageSource} alt={piece.name} />
           </div>

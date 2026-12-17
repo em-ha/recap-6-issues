@@ -259,3 +259,19 @@ test("shows the grid with three paintings", () => {
   expect(entry).toHaveTextContent("280px");
   expect(within(entry as HTMLElement).getAllByRole("figure")).toHaveLength(3);
 });
+
+test("shows the artwork image whole in a list and on the details page", () => {
+  renderStyleGuide("/styleguide/atoms");
+
+  const entry = screen.getByRole("heading", {
+    level: 3,
+    name: "Artwork image",
+  }).parentElement as HTMLElement;
+  const frame = within(entry).getAllByRole("img")[0].parentElement;
+
+  expect(entry).not.toHaveTextContent(/cropped/i);
+  expect(entry).toHaveTextContent("in a list");
+  expect(entry).toHaveTextContent("on the details page");
+  expect(frame).toHaveClass("painting");
+  expect(frame?.style.getPropertyValue("--glow-start")).not.toBe("");
+});
