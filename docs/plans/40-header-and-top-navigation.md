@@ -79,3 +79,11 @@ Changes to existing tests, with the reason:
 ## Verification
 
 `npm run check`, `npm run lint`, `npm run format:check`, `npm run test:run`; then by hand in `npm run dev` at 1280px and 390px: top of page, scroll past 100px, scroll back to under 10px, details page ("Gallery" underlined), `/styleguide`, and with "reduce motion" on.
+
+## Additions during implementation (approved by the user)
+
+- `src/styleguide/StyleGuide.test.tsx`: the token count changes from 22 to 31, because of the 9 new tokens.
+- `src/styleguide/Tokens.tsx`: samples for the new font-size, letter-spacing, blur, saturation and duration tokens.
+- `src/styleguide/entries.test.tsx`: the `Navigation` fact changes from `--color-background` to `--color-highlight` (the background moved to the header), as the plan allowed.
+- `src/styleguide/entries.ts` and `levels/Organisms.tsx`: a `Header` entry, because the test "every component has a style guide entry" requires one.
+- `src/styleguide/styleguide.css`: the drawer sets its own padding, which it used to get from the global `nav` rule.
