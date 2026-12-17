@@ -13,17 +13,17 @@
   gap: var(--space-4);
   height: 100vh;
   overflow-y: auto;
-  background: var(--color-white);
+  background: var(--color-background);
   border-right: 1px solid var(--color-line);
 }
 
 .styleguide-drawer a {
-  color: var(--color-grey-mid);
+  color: var(--color-text-muted);
 }
 
 .styleguide-drawer a.active {
   font-weight: bold;
-  color: var(--color-ink);
+  color: var(--color-text);
 }
 
 .styleguide-page {
@@ -64,14 +64,14 @@
 .styleguide-label {
   display: block;
   font-size: var(--font-size-small);
-  color: var(--color-grey-mid);
+  color: var(--color-text-muted);
 }
 
 .styleguide-anchor {
   position: relative;
   width: 3.5rem;
   height: 3.5rem;
-  background: var(--color-grey-light);
+  background: var(--color-line);
 }
 
 .styleguide-tokens {
@@ -83,14 +83,14 @@
   display: block;
   width: 2.5rem;
   height: 2.5rem;
-  background: var(--color-grey-light);
-  border: 1px solid var(--color-line-strong);
+  background: var(--color-line);
+  border: 1px solid var(--color-input-edge);
 }
 
 .styleguide-space {
   display: block;
   height: 1rem;
-  background: var(--color-focus);
+  background: var(--color-highlight);
 }
 
 .styleguide-screens {
@@ -104,7 +104,7 @@
 .styleguide-screens > div {
   height: 360px;
   overflow: hidden;
-  border: 1px solid var(--color-line-strong);
+  border: 1px solid var(--color-input-edge);
 }
 
 .styleguide-screen-phone {

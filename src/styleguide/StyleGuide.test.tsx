@@ -30,10 +30,45 @@ test("lists every token in the stylesheet with its value and a sample", () => {
   renderStyleGuide();
 
   const rows = screen.getAllByRole("row").slice(1);
-  expect(rows).toHaveLength(20);
-  const favorite = screen.getByRole("row", { name: /--color-favorite/ });
-  expect(favorite).toHaveTextContent("#d6336c");
-  expect(favorite.querySelector("td:last-child span")).toBeInTheDocument();
+  expect(rows).toHaveLength(19);
+  const highlight = screen.getByRole("row", { name: /--color-highlight/ });
+  expect(highlight).toHaveTextContent("#ff9f2e");
+  expect(highlight.querySelector("td:last-child span")).toBeInTheDocument();
+});
+
+test("lists the new tokens", () => {
+  renderStyleGuide();
+
+  for (const name of [
+    "--color-background",
+    "--color-text",
+    "--color-text-muted",
+    "--color-highlight",
+    "--color-on-highlight",
+    "--color-line",
+    "--color-input-edge",
+    "--font-serif",
+    "--font-sans",
+    "--radius-input",
+    "--radius-round",
+  ])
+    expect(screen.getByText(name, { selector: "code" })).toBeInTheDocument();
+});
+
+test("shows a sample that fits each token", () => {
+  renderStyleGuide();
+
+  const sample = (name: string) =>
+    screen
+      .getByText(name, { selector: "code" })
+      .closest("tr")
+      ?.querySelector("td:last-child span")
+      ?.getAttribute("style");
+
+  expect(sample("--font-serif")).toContain("font-family");
+  expect(sample("--font-sans")).toContain("font-family");
+  expect(sample("--font-size-small")).toContain("font-size");
+  expect(sample("--line-height")).toContain("line-height");
 });
 
 function pageHeading(name: string) {
@@ -157,6 +192,6 @@ test("lists the known inconsistencies", () => {
   renderStyleGuide("/styleguide/gaps");
 
   expect(screen.getAllByRole("listitem").length).toBeGreaterThan(0);
-  expect(screen.getByText(/custom focus style/)).toBeVisible();
+  expect(screen.getByText(/The Back link has no styles/)).toBeVisible();
   expect(screen.getByText(/On Spotlight, the favorite button/)).toBeVisible();
 });

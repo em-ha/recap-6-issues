@@ -16,7 +16,7 @@ function Sample({ name }: { name: string }) {
     return (
       <span className="styleguide-swatch" style={{ borderRadius: value }} />
     );
-  if (name === "--font-body")
+  if (name === "--font-serif" || name === "--font-sans")
     return <span style={{ fontFamily: value }}>Art Gallery</span>;
   if (name === "--font-size-small")
     return <span style={{ fontSize: value }}>Art Gallery</span>;
