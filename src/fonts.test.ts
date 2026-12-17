@@ -20,7 +20,7 @@ test("loads the fonts from the project, not from Google", () => {
   );
 
   expect(urls.length).toBeGreaterThan(0);
-  expect(urls.every((url) => url.startsWith("./fonts/"))).toBe(true);
+  expect(urls.every((url) => files.includes(url))).toBe(true);
   expect(index).toContain('import "./fonts.css";');
   for (const text of [indexHtml, index, fontFaces, styles])
     expect(text).not.toMatch(/googleapis|gstatic/);

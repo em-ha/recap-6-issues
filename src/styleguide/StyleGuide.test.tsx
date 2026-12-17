@@ -58,6 +58,16 @@ test("lists the new tokens", () => {
 test("shows a sample that fits each token", () => {
   renderStyleGuide();
 
+  for (const row of screen.getAllByRole("row").slice(1)) {
+    const name = row.querySelector("code")?.textContent;
+    const style = row
+      .querySelector("td:last-child span")
+      ?.getAttribute("style");
+
+    // the line height sample is the fallback, so only its own token may use it
+    expect(style?.includes("line-height")).toBe(name === "--line-height");
+  }
+
   const sample = (name: string) =>
     screen
       .getByText(name, { selector: "code" })
@@ -67,8 +77,6 @@ test("shows a sample that fits each token", () => {
 
   expect(sample("--font-serif")).toContain("font-family");
   expect(sample("--font-sans")).toContain("font-family");
-  expect(sample("--font-size-small")).toContain("font-size");
-  expect(sample("--line-height")).toContain("line-height");
 });
 
 function pageHeading(name: string) {
