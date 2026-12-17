@@ -24,19 +24,19 @@ In this order.
 
 Replaces `--color-ink`, `-paper`, `-white`, `-grey-light`, `-grey-dark`, `-grey-mid`, `-focus`, `-favorite`, `-line-strong`.
 
-| Token                | Value                                     | Job                                                        |
-| -------------------- | ----------------------------------------- | ---------------------------------------------------------- |
-| `--color-background` | `#0e0e11`                                 | page background                                            |
-| `--color-text`       | `#f5f3ef`                                 | text                                                       |
-| `--color-text-muted` | `#e4e1db`                                 | muted text                                                 |
-| `--color-highlight`  | `#ff9f2e`                                 | amber: current link, hover, focus, buttons, saved bookmark |
-| `--color-on-highlight` | `#111111`                               | text on the highlight                                      |
-| `--color-line`       | `rgb(255 255 255 / 14%)`                  | divider, input fill, swatch edge                           |
-| `--color-input-edge` | `rgb(255 255 255 / 45%)`                  | edge of inputs                                             |
-| `--font-serif`       | `"Gelasio", Georgia, serif`               | body, headings, titles                                     |
-| `--font-sans`        | `"Libre Franklin", Helvetica, sans-serif` | navigation, labels, buttons, input                         |
-| `--radius-input`     | `12px`                                    | inputs                                                     |
-| `--radius-round`     | `9999px` (replaces `50%`)                 | buttons, swatches, bookmark                                |
+| Token                  | Value                                     | Job                                                        |
+| ---------------------- | ----------------------------------------- | ---------------------------------------------------------- |
+| `--color-background`   | `#0e0e11`                                 | page background                                            |
+| `--color-text`         | `#f5f3ef`                                 | text                                                       |
+| `--color-text-muted`   | `#e4e1db`                                 | muted text                                                 |
+| `--color-highlight`    | `#ff9f2e`                                 | amber: current link, hover, focus, buttons, saved bookmark |
+| `--color-on-highlight` | `#111111`                                 | text on the highlight                                      |
+| `--color-line`         | `rgb(255 255 255 / 14%)`                  | divider, input fill, swatch edge                           |
+| `--color-input-edge`   | `rgb(255 255 255 / 45%)`                  | edge of inputs                                             |
+| `--font-serif`         | `"Gelasio", Georgia, serif`               | body, headings, titles                                     |
+| `--font-sans`          | `"Libre Franklin", Helvetica, sans-serif` | navigation, labels, buttons, input                         |
+| `--radius-input`       | `12px`                                    | inputs                                                     |
+| `--radius-round`       | `9999px` (replaces `50%`)                 | buttons, swatches, bookmark                                |
 
 Kept: the `--space-*` tokens, `--font-size-small`, `--line-height` (1.5), `--radius-card` if still used.
 
