@@ -11,8 +11,8 @@ export default defineConfig({
     // test, expect and vi are available without imports, like in the React Component Testing session
     globals: true,
     environment: "jsdom",
-    // the style guide reads this file as text, which is empty in tests otherwise
-    css: { include: [/styles\.css/] },
+    // tests read these files as text, which is empty in tests otherwise
+    css: { include: [/(styles|fonts)\.css/] },
     setupFiles: "./src/setupTests.ts",
     // the starter has no tests yet
     passWithNoTests: true,
