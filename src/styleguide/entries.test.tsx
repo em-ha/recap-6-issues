@@ -69,7 +69,7 @@ test("shows the generated uses on each component entry", () => {
   // a few facts that show the real files are read
   expect(generatedUses("FavoriteButton")).toContain("heart icon");
   expect(generatedUses("ArtPieces")).toContain("Art piece preview");
-  expect(generatedUses("Navigation")).toContain("--color-ink");
+  expect(generatedUses("Navigation")).toContain("--color-background");
 });
 
 test("shows the generated used in on each component entry", () => {

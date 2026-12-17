@@ -22,11 +22,11 @@ export const entries = {
   },
   formControls: {
     name: "Input and button",
-    note: "Disable the button while there is nothing to send.",
+    note: "The input is filled, with a pale edge and rounded corners. The button is an amber pill, faded when disabled. Disable it while there is nothing to send.",
   },
   textAndLink: {
     name: "Headings, text and link",
-    note: "Headings and links keep the browser's sizes and colors.",
+    note: "Text is serif and headings keep the browser's sizes. Links use the text color and turn amber on hover.",
   },
   preview: {
     name: "Art piece preview",
@@ -65,7 +65,7 @@ export const entries = {
   navigation: {
     name: "Navigation",
     component: "Navigation",
-    note: "Fixed to the bottom. The current page is white and underlined. See it on the Templates and pages screens.",
+    note: "Fixed to the bottom. Links are in the muted text color; the current page is in the text color with an amber underline. See it on the Templates and pages screens.",
   },
   details: {
     name: "Art piece details",

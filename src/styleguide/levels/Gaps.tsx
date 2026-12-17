@@ -1,7 +1,5 @@
 const gaps = [
-  "The text input, submit button and Back link have no styles of their own.",
-  "Only the favorite button has a custom focus style.",
-  "Several similar greys (ink, grey dark, grey mid, grey light) have no defined roles.",
+  "The Back link has no styles of its own.",
   "Component sizes (such as 14rem and 2.5rem) and border widths are not tokens.",
   "There are no screen-size breakpoints.",
   "On Spotlight, the favorite button sits at the edge of the column, away from a narrower artwork.",

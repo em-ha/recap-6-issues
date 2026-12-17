@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Art Gallery wireframes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=EB+Garamond:ital,wght@0,400;1,400&family=Gelasio:ital,wght@0,400;1,400&family=Inter:wght@400;500&family=Jost:wght@400;500&family=Libre+Caslon+Text:ital,wght@0,400;1,400&family=Libre+Franklin:wght@400;500&display=swap"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #111;
+        background: #fff;
+        font:
+          16px/1.5 Helvetica,
+          Arial,
+          sans-serif;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      img {
+        display: block;
+        width: 100%;
+        filter: grayscale(1);
+        background: #ddd;
+      }
+      h1,
+      h2,
+      p,
+      figure {
+        margin: 0;
+      }
+
+      /* the switcher belongs to the wireframe tool, not to the design */
+      .tool {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 20px;
+        padding: 8px 12px;
+        font-size: 13px;
+        background: #eee;
+        border-bottom: 1px dashed #999;
+      }
+      .tool button {
+        padding: 2px 10px;
+        background: #fff;
+        border: 1px solid #999;
+      }
+      .tool button[aria-pressed="true"] {
+        color: #fff;
+        background: #111;
+      }
+      .phone {
+        display: block;
+        width: 390px;
+        height: 760px;
+        margin: 24px auto;
+        border: 1px solid #999;
+      }
+
+      .site-nav {
+        display: flex;
+        gap: 28px;
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .site-nav button {
+        padding: 4px 0;
+        background: none;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        letter-spacing: inherit;
+        text-transform: inherit;
+      }
+      .site-nav button[aria-current] {
+        border-color: #111;
+      }
+      .heart {
+        flex: none;
+        width: 40px;
+        height: 40px;
+        background: #fff;
+        border: 1px solid #111;
+        border-radius: 50%;
+      }
+      .heart[aria-pressed="true"] {
+        color: #fff;
+        background: #111;
+      }
+      .caption {
+        display: flex;
+        gap: 12px;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .empty {
+        padding: 80px 0;
+        text-align: center;
+      }
+
+      /* A: Louvre-led. Centred, symmetrical, framed and uncropped */
+      .a {
+        --serif: Georgia, serif;
+        --sans: Georgia, serif;
+        font-family: var(--serif);
+      }
+      body[data-type="garamond"] .a {
+        --serif: "EB Garamond", Georgia, serif;
+        --sans: Inter, Helvetica, sans-serif;
+      }
+      body[data-type="cormorant"] .a {
+        --serif: "Cormorant Garamond", Georgia, serif;
+        --sans: Jost, Helvetica, sans-serif;
+        font-size: 19px;
+      }
+      body[data-type="caslon"] .a {
+        --serif: "Libre Caslon Text", Georgia, serif;
+        --sans: "Libre Franklin", Helvetica, sans-serif;
+      }
+      body[data-type="gelasio"] .a {
+        --serif: Gelasio, Georgia, serif;
+        --sans: "Libre Franklin", Helvetica, sans-serif;
+      }
+      /* the sans is for navigation, labels, dates, buttons and the form */
+      .a .site-nav,
+      .a .artist,
+      .a h3,
+      .a time,
+      .a label,
+      .a input,
+      .a form button,
+      .a .back {
+        font-family: var(--sans);
+      }
+      .a header {
+        display: grid;
+        justify-items: center;
+        gap: 16px;
+        padding: 40px 16px 20px;
+        border-bottom: 1px solid #111;
+      }
+      .a h1 {
+        font-size: clamp(26px, 5vw, 40px);
+        font-weight: 400;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+      }
+      .a main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 56px 24px 96px;
+        text-align: center;
+      }
+      .a figure {
+        position: relative;
+      }
+      /* the heart sits in the mat's top right corner, clear of the painting */
+      .a .heart {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+      }
+      .a .mat {
+        padding: max(56px, 7%);
+        background: #f2f2f2;
+        border: 1px solid #111;
+      }
+      .a img {
+        object-fit: contain;
+      }
+      .a .hero {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      .a .hero img {
+        height: 62vh;
+        background: none;
+      }
+      .a .caption {
+        flex-direction: column;
+        align-items: center;
+        padding-top: 20px;
+      }
+      .a h2 {
+        font-size: 20px;
+        font-weight: 400;
+        font-style: italic;
+      }
+      .a .artist {
+        font-size: 13px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      .a .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 72px 48px;
+        align-items: start;
+      }
+      .a .grid img {
+        height: 300px;
+        background: none;
+      }
+
+      /* B: MoMA-led. Huge type, strict grid, image first */
+      .b header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding: 20px 24px;
+        border-bottom: 4px solid #111;
+      }
+      .b h1 {
+        font-size: clamp(40px, 9vw, 112px);
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+      }
+      .b main {
+        padding: 0 24px 96px;
+      }
+      .b .hero img {
+        height: 70vh;
+        margin: 0 -24px;
+        width: calc(100% + 48px);
+        object-fit: cover;
+      }
+      .b .hero .artist {
+        font-size: clamp(36px, 7vw, 88px);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+      .b .hero .caption {
+        padding-top: 24px;
+      }
+      .b .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+        gap: 48px 24px;
+        padding-top: 24px;
+      }
+      .b .grid img {
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+      }
+      .b .grid .caption {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid #111;
+      }
+      .b h2 {
+        font-size: 28px;
+        line-height: 1.1;
+      }
+
+      /* C: blend. Classical type on a modern, editorial grid */
+      .c header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        justify-content: space-between;
+        align-items: center;
+        padding: 24px 5vw;
+      }
+      .c h1,
+      .c h2,
+      .c .hero .artist {
+        font-family: Georgia, serif;
+        font-weight: 400;
+      }
+      .c h1 {
+        font-size: 24px;
+      }
+      .c main {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 16px 5vw 96px;
+      }
+      .c .hero {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 48px;
+        align-items: end;
+      }
+      .c .hero img {
+        height: 74vh;
+        object-fit: cover;
+      }
+      .c .hero .artist {
+        font-size: clamp(32px, 4vw, 60px);
+        line-height: 1.1;
+      }
+      .c .hero .caption {
+        flex-direction: column;
+        gap: 24px;
+        padding-top: 24px;
+        border-top: 1px solid #111;
+      }
+      .c .grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 56px 32px;
+        align-items: end;
+      }
+      .c .grid figure {
+        grid-column: span 2;
+      }
+      .c .grid figure:first-child {
+        grid-column: 1 / -1;
+      }
+      .c .grid img {
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+      }
+      .c .grid figure:first-child img {
+        aspect-ratio: 21 / 9;
+      }
+      .c .grid .caption {
+        padding-top: 14px;
+      }
+      .c h2 {
+        font-size: 22px;
+        line-height: 1.25;
+      }
+
+      /* the header stays on screen and gets compact once you scroll */
+      body {
+        overflow-anchor: none;
+      }
+      .a header {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: #fff;
+      }
+      .a header,
+      .a h1 {
+        transition: all 0.25s ease;
+      }
+      .a header.compact {
+        gap: 2px;
+        padding: 10px 16px 4px;
+      }
+      .a header.compact h1 {
+        font-size: 18px;
+      }
+      /* desktop: title on the left, navigation on the right; phones stay centred */
+      @media (min-width: 701px) {
+        .a header.compact {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 8px 24px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .a header,
+        .a h1 {
+          transition: none;
+        }
+      }
+
+      /* Details, drawn for direction A */
+      .a .details {
+        max-width: 860px;
+        margin: 0 auto;
+      }
+      .a .details .mat img {
+        height: 68vh;
+        background: none;
+      }
+      .a .details h2 {
+        margin-top: 32px;
+        font-size: clamp(28px, 4vw, 44px);
+        line-height: 1.2;
+      }
+      .a .facts {
+        margin-top: 8px;
+        font-style: italic;
+      }
+      .a .section {
+        max-width: 460px;
+        margin: 48px auto 0;
+        padding-top: 24px;
+        border-top: 1px solid #111;
+      }
+      .a h3 {
+        margin: 0 0 16px;
+        font-size: 13px;
+        font-weight: 400;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      .a ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .a .palette {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+      }
+      .a .palette li {
+        width: 36px;
+        height: 36px;
+        border: 1px solid #111;
+        filter: grayscale(1);
+      }
+      .a .comments li {
+        padding: 12px 0;
+        border-bottom: 1px solid #ccc;
+      }
+      .a time {
+        display: block;
+        font-size: 12px;
+        color: #555;
+      }
+      .a form {
+        display: grid;
+        gap: 8px;
+        margin-top: 24px;
+        text-align: left;
+      }
+      .a input {
+        padding: 12px 0;
+        font: inherit;
+        border: 0;
+        border-bottom: 1px solid #111;
+      }
+      .a form button {
+        justify-self: center;
+        padding: 10px 28px;
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        background: #fff;
+        border: 1px solid #111;
+      }
+      .a form button:disabled {
+        color: #888;
+        border-color: #bbb;
+        cursor: default;
+      }
+      /* quiet, top left under the navigation; #555 keeps it readable */
+      .a .back {
+        display: block;
+        min-height: 40px;
+        margin: 8px 0 0 16px;
+        padding: 0 8px;
+        font-size: 13px;
+        color: #555;
+        background: none;
+        border: 0;
+      }
+      .a .back:hover,
+      .a .back:focus-visible {
+        color: #111;
+        text-decoration: underline;
+      }
+      .a .back + main {
+        padding-top: 16px;
+      }
+      .open {
+        padding: 0;
+        font: inherit;
+        font-style: inherit;
+        color: inherit;
+        text-align: inherit;
+        background: none;
+        border: 0;
+      }
+
+      body[data-palette="ambient"] {
+        --bg: #0e0e11;
+        --text: #f5f3ef;
+        --muted: #e4e1db;
+        --line: rgb(255 255 255 / 14%);
+        --glass: rgb(14 14 17 / 85%);
+        --glow: 0.3;
+        --shadow: 0 30px 70px -20px rgb(0 0 0 / 80%);
+        --field: rgb(255 255 255 / 45%);
+      }
+      body[data-palette="night"] {
+        --bg: radial-gradient(
+            120% 70% at 50% 0%,
+            #2b2a30 0%,
+            #121216 60%,
+            #0a0a0c 100%
+          )
+          fixed;
+        --text: #f5f3ef;
+        --muted: #e4e1db;
+        --line: rgb(255 255 255 / 14%);
+        --glass: rgb(18 18 22 / 85%);
+        --glow: 0;
+        --shadow: 0 40px 80px -24px rgb(0 0 0 / 90%);
+        --field: rgb(255 255 255 / 45%);
+      }
+      body[data-palette="porcelain"] {
+        --bg: linear-gradient(180deg, #ffffff 0%, #eef0f4 100%) fixed;
+        --text: #15161a;
+        --muted: #5d606b;
+        --line: rgb(20 22 30 / 12%);
+        --glass: rgb(255 255 255 / 65%);
+        --glow: 0.22;
+        --shadow: 0 30px 60px -24px rgb(20 24 40 / 40%);
+        --field: rgb(20 22 30 / 55%);
+      }
+      /* modern finish: light and depth instead of boxes and outlines */
+      .tool {
+        color: #111;
+      }
+      .a .mat {
+        position: relative;
+        display: inline-block;
+        max-width: 100%;
+      }
+      body:not([data-palette="grey"]) {
+        color: var(--text);
+        background: var(--bg);
+      }
+      body:not([data-palette="grey"]) .a img {
+        filter: none;
+      }
+      body:not([data-palette="grey"]) .a header {
+        background: var(--glass);
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(18px) saturate(1.4);
+      }
+      body:not([data-palette="grey"]) .a .site-nav button {
+        color: var(--muted);
+        border-bottom-width: 1px;
+      }
+      body:not([data-palette="grey"]) .a .site-nav button[aria-current] {
+        color: var(--text);
+        border-color: currentColor;
+      }
+      body:not([data-palette="grey"]) .a main {
+        padding-top: 80px;
+      }
+      body:not([data-palette="grey"]) .a .mat {
+        padding: 0;
+        background: none;
+        border: 0;
+        transition: transform 0.4s ease;
+      }
+      /* a soft wash in the painting's own colours */
+      body:not([data-palette="grey"]) .a .mat::before {
+        content: "";
+        position: absolute;
+        inset: -6%;
+        z-index: -1;
+        background: linear-gradient(135deg, var(--c1), var(--c2));
+        filter: blur(60px);
+        opacity: var(--glow);
+      }
+      body:not([data-palette="grey"]) .a .mat img {
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 70vh;
+        margin: 0 auto;
+        background: none;
+        box-shadow: var(--shadow);
+      }
+      body:not([data-palette="grey"]) .a .grid .mat img {
+        max-height: 360px;
+      }
+      body:not([data-palette="grey"]) .a .grid .mat:hover {
+        transform: translateY(-6px);
+      }
+      body:not([data-palette="grey"]) .a .grid {
+        gap: 96px 64px;
+        align-items: end;
+      }
+      body:not([data-palette="grey"]) .a .caption {
+        padding-top: 28px;
+      }
+      body:not([data-palette="grey"]) .a h2 {
+        font-size: 24px;
+      }
+      body:not([data-palette="grey"]) .a .artist {
+        margin-top: 8px;
+        color: var(--muted);
+      }
+      body:not([data-palette="grey"]) .a .heart {
+        color: #fff;
+        background: rgb(0 0 0 / 45%);
+        border: 1px solid rgb(255 255 255 / 30%);
+        backdrop-filter: blur(10px);
+      }
+      body:not([data-palette="grey"]) .a .heart[aria-pressed="true"] {
+        color: #111;
+        background: #fff;
+      }
+      body:not([data-palette="grey"]) .a .section,
+      body:not([data-palette="grey"]) .a .comments li {
+        border-color: var(--line);
+      }
+      body:not([data-palette="grey"]) .a input {
+        padding: 14px 18px;
+        color: var(--text);
+        background: var(--line);
+        border: 1px solid var(--field);
+        border-radius: 12px;
+      }
+      body:not([data-palette="grey"]) .a form button {
+        padding: 12px 32px;
+        color: var(--bg-solid, #111);
+        background: var(--text);
+        border: 0;
+        border-radius: 999px;
+      }
+      body[data-palette="porcelain"] .a form button {
+        color: #fff;
+      }
+      body:not([data-palette="grey"]) .a form button:disabled {
+        opacity: 0.35;
+      }
+      body:not([data-palette="grey"]) .a time,
+      body:not([data-palette="grey"]) .a .back,
+      body:not([data-palette="grey"]) .a .facts {
+        color: var(--muted);
+      }
+      body:not([data-palette="grey"]) .a .back:hover,
+      body:not([data-palette="grey"]) .a .back:focus-visible {
+        color: var(--text);
+      }
+      body:not([data-palette="grey"]) .a .palette li {
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        filter: none;
+      }
+      /* small and quiet, so it does not compete with the painting */
+      .heart {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+      }
+      body:not([data-palette="grey"]) .a .heart,
+      body:not([data-palette="grey"]) .a .heart[aria-pressed="true"] {
+        color: #fff;
+        background: rgb(0 0 0 / 55%);
+        border: 1px solid rgb(255 255 255 / 40%);
+      }
+      body:not([data-palette="grey"]) .a .heart[aria-pressed="true"] {
+        color: #111;
+        background: rgb(255 255 255 / 92%);
+      }
+      /* one highlight colour: current page, saved works, main button, focus */
+      body[data-accent="tangerine"] {
+        --accent: #ff6a2b;
+      }
+      body[data-accent="tangerine"][data-palette="porcelain"] {
+        --accent: #b8430f;
+      }
+      body[data-accent="amber"] {
+        --accent: #ff9f2e;
+      }
+      body[data-accent="amber"][data-palette="porcelain"] {
+        --accent: #9a5700;
+      }
+      body[data-accent="terracotta"] {
+        --accent: #e8795a;
+      }
+      body[data-accent="terracotta"][data-palette="porcelain"] {
+        --accent: #a8442a;
+      }
+      body:not([data-palette="grey"]) .a .site-nav button[aria-current] {
+        border-bottom: 2px solid var(--accent);
+      }
+      body:not([data-palette="grey"]) .a .heart[aria-pressed="true"] {
+        color: #111;
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      body:not([data-palette="grey"]) .a form button {
+        color: #111;
+        background: var(--accent);
+      }
+      body[data-palette="porcelain"] .a form button,
+      body[data-palette="porcelain"] .a .heart[aria-pressed="true"] {
+        color: #fff;
+      }
+      body:not([data-palette="grey"]) .a h2 .open:hover {
+        color: var(--accent);
+      }
+      body:not([data-palette="grey"]) .a button:focus-visible,
+      body:not([data-palette="grey"]) .a input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        body:not([data-palette="grey"]) .a .mat {
+          transition: none;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .site-nav {
+          gap: 16px;
+        }
+        .a main {
+          padding: 32px 16px 64px;
+        }
+        .b .grid {
+          grid-template-columns: 1fr;
+        }
+        .c .hero {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        .c .hero img {
+          height: 56vh;
+        }
+        .c .grid figure {
+          grid-column: 1 / -1;
+        }
+        .c .grid figure:first-child img {
+          aspect-ratio: 4 / 5;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="tool" class="tool"></div>
+    <div id="design"></div>
+
+    <script>
+      const params = new URLSearchParams(location.search);
+      const framed = params.has("framed");
+      const state = {
+        direction: params.get("direction") || "a",
+        screen: params.get("screen") || "spotlight",
+        device: "desktop",
+        type: params.get("type") || "gelasio",
+        palette: params.get("palette") || "ambient",
+        accent: params.get("accent") || "tangerine",
+        piece: params.get("piece"),
+        from: "gallery",
+      };
+      const comments = new Map();
+      const favorites = new Set();
+      let pieces = [];
+      let spotlight;
+      let message = "Loading art pieces…";
+
+      const choices = {
+        direction: [
+          ["a", "A: Louvre-led"],
+          ["b", "B: MoMA-led"],
+          ["c", "C: Blend"],
+        ],
+        screen: [
+          ["spotlight", "Spotlight"],
+          ["gallery", "Gallery"],
+          ["favorites", "Favorites"],
+        ],
+        type: [
+          ["garamond", "1: EB Garamond"],
+          ["cormorant", "2: Cormorant"],
+          ["caslon", "3: Libre Caslon"],
+          ["gelasio", "4: Gelasio + Franklin"],
+          ["standin", "Stand-in"],
+        ],
+        palette: [
+          ["ambient", "Ambient"],
+          ["night", "Gallery night"],
+          ["porcelain", "Porcelain"],
+          ["grey", "Greyscale"],
+        ],
+        accent: [
+          ["tangerine", "Tangerine"],
+          ["amber", "Amber"],
+          ["terracotta", "Terracotta"],
+        ],
+        device: [
+          ["desktop", "Desktop"],
+          ["phone", "Phone"],
+        ],
+      };
+
+      function element(tag, attributes = {}, ...children) {
+        const node = document.createElement(tag);
+        for (const [name, value] of Object.entries(attributes)) {
+          if (name.startsWith("on")) node[name] = value;
+          else node.setAttribute(name, value);
+        }
+        node.append(...children);
+        return node;
+      }
+
+      function set(key, value) {
+        state[key] = value;
+        render();
+      }
+
+      function heart(piece) {
+        const on = favorites.has(piece.slug);
+        const button = element("button", {
+          class: "heart",
+          type: "button",
+          "aria-pressed": on,
+          "aria-label": `Favorite ${piece.name}`,
+          onclick: () => {
+            if (on) favorites.delete(piece.slug);
+            else favorites.add(piece.slug);
+            render();
+          },
+        });
+        // one shape: an outlined bookmark, filled once the work is saved
+        button.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z" /></svg>`;
+        return button;
+      }
+
+      function open(slug) {
+        state.piece = slug;
+        state.from = state.screen;
+        set("screen", "details");
+      }
+
+      // in direction A, the image and title open the details page, as in the app
+      function opens(piece, node) {
+        if (state.direction !== "a" || state.screen === "spotlight")
+          return node;
+        return element(
+          "button",
+          { class: "open", type: "button", onclick: () => open(piece.slug) },
+          node
+        );
+      }
+
+      function details() {
+        const piece =
+          pieces.find((item) => item.slug === state.piece) ?? pieces[0];
+        const list = comments.get(piece.slug) ?? [];
+        const input = element("input", { id: "comment", type: "text" });
+        const submit = element("button", { type: "submit" }, "Add comment");
+        submit.disabled = true;
+        input.oninput = () => {
+          submit.disabled = input.value.trim() === "";
+        };
+
+        return element(
+          "article",
+          { class: "details" },
+          element(
+            "figure",
+            {},
+            frame(
+              piece,
+              element("img", { src: piece.imageSource, alt: piece.name })
+            )
+          ),
+          element("h2", {}, piece.name),
+          element("p", { class: "artist" }, piece.artist),
+          element("p", { class: "facts" }, `${piece.year} · ${piece.genre}`),
+          element(
+            "section",
+            { class: "section" },
+            element("h3", {}, "Color palette"),
+            element(
+              "ul",
+              { class: "palette" },
+              ...piece.colors.map((color) =>
+                element("li", {
+                  style: `background: ${color}`,
+                  title: color,
+                  "aria-label": color,
+                })
+              )
+            )
+          ),
+          element(
+            "section",
+            { class: "section" },
+            element("h3", {}, "Comments"),
+            list.length
+              ? element(
+                  "ul",
+                  { class: "comments" },
+                  ...list.map((comment) =>
+                    element(
+                      "li",
+                      {},
+                      comment.text,
+                      element("time", {}, comment.date)
+                    )
+                  )
+                )
+              : element("p", {}, "No comments yet"),
+            element(
+              "form",
+              {
+                onsubmit: (event) => {
+                  event.preventDefault();
+                  const date = new Date().toLocaleString("en-GB");
+                  comments.set(piece.slug, [
+                    { text: input.value.trim(), date },
+                    ...list,
+                  ]);
+                  render();
+                },
+              },
+              element("label", { for: "comment" }, "Comment"),
+              input,
+              submit
+            )
+          )
+        );
+      }
+
+      // the same content as the app: the spotlight shows no title
+      function artwork(piece, withTitle) {
+        const image = element("img", {
+          src: piece.imageSource,
+          alt: piece.name,
+        });
+        const text = element("div");
+        if (withTitle) {
+          text.append(element("h2", {}, opens(piece, piece.name)));
+        }
+        text.append(element("p", { class: "artist" }, piece.artist));
+        const caption = element("figcaption", { class: "caption" }, text);
+        if (state.direction !== "a") {
+          caption.append(heart(piece));
+          return element("figure", {}, image, caption);
+        }
+        return element(
+          "figure",
+          {},
+          frame(piece, opens(piece, image)),
+          caption
+        );
+      }
+
+      function frame(piece, picture) {
+        const [first, second = first] = piece.colors;
+        return element(
+          "div",
+          { class: "mat", style: `--c1: ${first}; --c2: ${second}` },
+          picture,
+          heart(piece)
+        );
+      }
+
+      function content() {
+        if (message) return element("p", { class: "empty" }, message);
+        if (state.screen === "details") {
+          return state.direction === "a"
+            ? details()
+            : element(
+                "p",
+                { class: "empty" },
+                "Details is drawn for direction A only."
+              );
+        }
+        if (state.screen === "spotlight") {
+          return element("div", { class: "hero" }, artwork(spotlight, false));
+        }
+        const shown =
+          state.screen === "gallery"
+            ? pieces
+            : pieces.filter((piece) => favorites.has(piece.slug));
+        if (!shown.length) {
+          return element("p", { class: "empty" }, "No favorites yet");
+        }
+        return element(
+          "div",
+          { class: "grid" },
+          ...shown.map((piece) => artwork(piece, true))
+        );
+      }
+
+      function renderTool() {
+        document.getElementById("tool").replaceChildren(
+          ...Object.entries(choices).map(([key, options]) =>
+            element(
+              "div",
+              {},
+              ...options.map(([value, label]) =>
+                element(
+                  "button",
+                  {
+                    type: "button",
+                    "aria-pressed": state[key] === value,
+                    onclick: () => set(key, value),
+                  },
+                  label
+                )
+              )
+            )
+          )
+        );
+      }
+
+      // two thresholds, so the header does not flicker around one scroll position
+      function compactHeader() {
+        const header = document.querySelector("#design header");
+        if (!header) return;
+        if (scrollY > 100) header.classList.add("compact");
+        else if (scrollY < 10) header.classList.remove("compact");
+      }
+      addEventListener("scroll", compactHeader, { passive: true });
+
+      function render() {
+        if (framed) document.getElementById("tool").hidden = true;
+        else renderTool();
+
+        const design = document.getElementById("design");
+        document.body.dataset.type = state.type;
+        document.body.dataset.palette = state.palette;
+        document.body.dataset.accent = state.accent;
+        if (state.device === "phone") {
+          const query = `?framed&direction=${state.direction}&screen=${state.screen}&piece=${state.piece ?? ""}&type=${state.type}&palette=${state.palette}&accent=${state.accent}`;
+          design.className = "";
+          design.replaceChildren(
+            element("iframe", {
+              class: "phone",
+              title: "Phone preview",
+              src: query,
+            })
+          );
+          return;
+        }
+
+        const links = choices.screen.map(([value, label]) => {
+          const button = element(
+            "button",
+            { type: "button", onclick: () => set("screen", value) },
+            label
+          );
+          const current = state.screen === "details" ? "gallery" : state.screen;
+          if (current === value) {
+            button.setAttribute("aria-current", "page");
+          }
+          return button;
+        });
+        design.className = state.direction;
+        const back =
+          state.screen === "details" && state.direction === "a"
+            ? element(
+                "button",
+                {
+                  class: "back",
+                  type: "button",
+                  onclick: () => set("screen", state.from),
+                },
+                "← Back"
+              )
+            : "";
+        design.replaceChildren(
+          element(
+            "header",
+            {},
+            element("h1", {}, "Art Gallery"),
+            element("nav", { class: "site-nav" }, ...links)
+          ),
+          back,
+          element("main", {}, content())
+        );
+        compactHeader();
+      }
+
+      render();
+      fetch("https://example-apis.vercel.app/api/art")
+        .then((response) => {
+          if (!response.ok) throw new Error(response.status);
+          return response.json();
+        })
+        .then((data) => {
+          pieces = data;
+          spotlight = data[Math.floor(Math.random() * data.length)];
+          message = "";
+          render();
+        })
+        .catch(() => {
+          message = "Could not load the art pieces.";
+          render();
+        });
+    </script>
+  </body>
+</html>
