@@ -89,3 +89,76 @@ test("keeps the focus outline on buttons", () => {
   );
   expect(ruleOf(".favorite-button")).not.toMatch(/outline/);
 });
+
+test("keeps the header on screen while scrolling", () => {
+  const rule = ruleOf(".header");
+
+  expect(declaration(rule, "position")).toBe("sticky");
+  expect(declaration(rule, "top")).toBe("0");
+  expect(declaration(rule, "z-index")).toBeDefined();
+});
+
+test("centres the large header", () => {
+  const rule = ruleOf(".header");
+
+  expect(declaration(rule, "display")).toBe("flex");
+  expect(declaration(rule, "flex-direction")).toBe("column");
+  expect(declaration(rule, "align-items")).toBe("center");
+});
+
+// the body of one @media block, to read the rules inside it
+function mediaOf(query: string) {
+  const start = styles.indexOf(`@media (${query}) {`);
+  if (start === -1) return "";
+
+  let depth = 0;
+  for (let i = styles.indexOf("{", start); i < styles.length; i++) {
+    if (styles[i] === "{") depth++;
+    if (styles[i] === "}" && --depth === 0)
+      return styles.slice(styles.indexOf("{", start) + 1, i);
+  }
+  return "";
+}
+
+function ruleIn(css: string, selector: string) {
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  return new RegExp(`(?:^|\\s)${escaped} \\{([^}]*)\\}`).exec(css)?.[1] ?? "";
+}
+
+test("puts the compact masthead left and the navigation right above 700px", () => {
+  const rule = ruleOf(".header.compact");
+
+  expect(declaration(rule, "flex-direction")).toBe("row");
+  expect(declaration(rule, "justify-content")).toBe("space-between");
+});
+
+test("keeps the compact header centred on a phone", () => {
+  const rule = ruleIn(mediaOf("max-width: 700px"), ".header.compact");
+
+  expect(declaration(rule, "flex-direction")).toBe("column");
+  expect(declaration(rule, "justify-content")).toBe("center");
+});
+
+test("underlines the current link in amber", () => {
+  const rule = ruleOf("nav a.active");
+
+  expect(declaration(rule, "text-decoration")).toBe("underline");
+  expect(declaration(rule, "text-decoration-color")).toBe(
+    "var(--color-highlight)"
+  );
+  expect(declaration(rule, "text-decoration-thickness")).toBe("2px");
+});
+
+test("changes the header over 0.25s", () => {
+  expect(token("--duration-header")).toBe("0.25s");
+  expect(declaration(ruleOf(".header"), "transition")).toContain(
+    "var(--duration-header)"
+  );
+});
+
+test("removes the header transition when reduce motion is on", () => {
+  const media = mediaOf("prefers-reduced-motion: reduce");
+
+  expect(media).toMatch(/\.header,\s*\.header h1 \{[^}]*transition: none;/);
+});
